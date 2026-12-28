@@ -28,7 +28,7 @@ export default function ApplicationDetailPage({
     <div className="space-y-5">
       <Link
         href="/applications"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-100 transition"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-black dark:hover:text-white transition"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Kembali ke Pipeline
@@ -36,7 +36,7 @@ export default function ApplicationDetailPage({
 
       <Suspense
         fallback={
-          <div className="h-96 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-96 rounded-2xl glass-panel animate-pulse" />
         }
       >
         <ApplicationDetailLoader paramsPromise={params} />
@@ -95,7 +95,7 @@ async function ApplicationDetailLoader({
           <h1 className="text-2xl font-semibold tracking-tight">
             {app.position}
           </h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
             {app.companyName}
           </p>
         </div>

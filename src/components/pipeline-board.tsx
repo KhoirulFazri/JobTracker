@@ -112,25 +112,25 @@ export function PipelineBoard({
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="h-4 w-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari perusahaan, posisi, atau lokasi..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-100/15 focus:border-zinc-900 dark:focus:border-zinc-300 transition"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-panel text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition"
           />
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="hidden lg:inline-flex rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1">
+          <div className="hidden lg:inline-flex rounded-xl glass-panel p-1">
             <button
               type="button"
               onClick={() => setDesktopView("kanban")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                 desktopView === "kanban"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-2xs"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-black text-white dark:bg-white dark:text-black"
+                  : "text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
               }`}
             >
               <Kanban className="h-3.5 w-3.5" />
@@ -141,8 +141,8 @@ export function PipelineBoard({
               onClick={() => setDesktopView("list")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                 desktopView === "list"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-2xs"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-black text-white dark:bg-white dark:text-black"
+                  : "text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -153,7 +153,7 @@ export function PipelineBoard({
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 font-medium px-4 py-2.5 text-sm shadow-2xs transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 py-2.5 text-sm transition"
           >
             <Plus className="h-4 w-4" />
             Tambah Lamaran
@@ -188,8 +188,8 @@ export function PipelineBoard({
       </div>
 
       {errorBanner ? (
-        <div className="p-3.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-300 text-xs flex items-center justify-between gap-2">
-          <span>{errorBanner}</span>
+        <div className="p-3.5 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs flex items-center justify-between gap-2">
+          <span className="font-medium">{errorBanner}</span>
           <button type="button" onClick={() => setErrorBanner(null)}>
             <X className="h-4 w-4" />
           </button>
@@ -231,10 +231,10 @@ export function PipelineBoard({
                     setDraggedId(null);
                   }
                 }}
-                className={`min-w-[235px] flex-1 rounded-2xl border p-2.5 min-h-[440px] transition ${
+                className={`min-w-[235px] flex-1 rounded-2xl p-2.5 min-h-[440px] transition ${
                   isDropTarget
-                    ? "border-zinc-900 dark:border-zinc-200 bg-zinc-100/90 dark:bg-zinc-800/40"
-                    : "border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-100/60 dark:bg-zinc-900/40"
+                    ? "glass-panel ring-1 ring-black/40 dark:ring-white/40"
+                    : "glass-subtle"
                 }`}
               >
                 <div className="flex items-center justify-between px-2 py-1.5 mb-2">
@@ -246,7 +246,7 @@ export function PipelineBoard({
                       {STATUS_LABELS[status]}
                     </span>
                   </div>
-                  <span className="text-[11px] font-medium text-zinc-500 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 px-2 py-0.5 rounded-full tabular-nums">
+                  <span className="text-[11px] font-medium text-neutral-600 dark:text-neutral-300 border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.05] px-2 py-0.5 rounded-full tabular-nums">
                     {colItems.length}
                   </span>
                 </div>
@@ -261,7 +261,7 @@ export function PipelineBoard({
                         setDraggedId(null);
                         setDragOverStatus(null);
                       }}
-                      className="rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 shadow-2xs cursor-grab active:cursor-grabbing hover:border-zinc-400 dark:hover:border-zinc-600 transition"
+                      className="rounded-xl glass-panel p-3.5 cursor-grab active:cursor-grabbing hover:bg-white/90 dark:hover:bg-white/[0.08] transition"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <Link
@@ -275,7 +275,7 @@ export function PipelineBoard({
                             href={item.jobUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 shrink-0 transition"
+                            className="text-neutral-400 hover:text-black dark:hover:text-white shrink-0 transition"
                             title="Buka link lowongan"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -283,16 +283,16 @@ export function PipelineBoard({
                         ) : null}
                       </div>
 
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 truncate">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 truncate">
                         {item.companyName}
                       </p>
 
-                      <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-zinc-600 dark:text-zinc-400">
-                        <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800">
+                      <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-neutral-600 dark:text-neutral-400">
+                        <span className="px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08]">
                           {WORK_MODE_LABELS[item.workMode]}
                         </span>
                         {item.documentLabel ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 truncate max-w-full">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-black/10 dark:border-white/15 truncate max-w-full">
                             <FileText className="h-2.5 w-2.5 shrink-0" />
                             <span className="truncate">
                               {item.documentLabel}
@@ -302,8 +302,8 @@ export function PipelineBoard({
                       </div>
 
                       {item.nextScheduleAt ? (
-                        <div className="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-1.5 text-[11px] text-zinc-700 dark:text-zinc-300 font-medium tabular-nums">
-                          <CalendarClock className="h-3 w-3 shrink-0 text-zinc-400" />
+                        <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 flex items-center gap-1.5 text-[11px] text-neutral-700 dark:text-neutral-300 font-medium tabular-nums">
+                          <CalendarClock className="h-3 w-3 shrink-0 text-neutral-500" />
                           <span className="truncate">
                             {new Date(item.nextScheduleAt).toLocaleDateString(
                               "id-ID",
@@ -333,14 +333,14 @@ export function PipelineBoard({
         }`}
       >
         {filteredItems.length === 0 ? (
-          <div className="col-span-full rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/30 p-12 text-center">
-            <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+          <div className="col-span-full rounded-2xl border border-dashed border-black/20 dark:border-white/20 glass-subtle p-12 text-center">
+            <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
               Belum ada lamaran pada filter ini.
             </p>
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-950 dark:text-zinc-100 hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-black dark:text-white hover:underline"
             >
               <Plus className="h-3.5 w-3.5" />
               Tambah lamaran baru
@@ -350,7 +350,7 @@ export function PipelineBoard({
           filteredItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-2xs"
+              className="rounded-2xl glass-panel p-4 sm:p-5 flex flex-col justify-between gap-3.5"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -361,7 +361,7 @@ export function PipelineBoard({
                     >
                       {item.position}
                     </Link>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
                       {item.companyName}
                     </p>
                   </div>
@@ -382,7 +382,7 @@ export function PipelineBoard({
                       <option
                         key={st}
                         value={st}
-                        className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="bg-white text-black dark:bg-neutral-950 dark:text-white"
                       >
                         {STATUS_LABELS[st]}
                       </option>
@@ -390,8 +390,8 @@ export function PipelineBoard({
                   </select>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                  <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] text-neutral-700 dark:text-neutral-300">
                     {WORK_MODE_LABELS[item.workMode]}
                   </span>
                   {item.location ? (
@@ -401,7 +401,7 @@ export function PipelineBoard({
                     </span>
                   ) : null}
                   {item.documentLabel ? (
-                    <span className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 font-medium">
+                    <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-neutral-200 font-medium">
                       <FileText className="h-3.5 w-3.5" />
                       {item.documentLabel}
                     </span>
@@ -409,10 +409,10 @@ export function PipelineBoard({
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
+              <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs">
                 {item.nextScheduleAt ? (
-                  <span className="inline-flex items-center gap-1.5 font-medium text-zinc-800 dark:text-zinc-200 tabular-nums">
-                    <CalendarClock className="h-3.5 w-3.5 text-zinc-400" />
+                  <span className="inline-flex items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200 tabular-nums">
+                    <CalendarClock className="h-3.5 w-3.5 text-neutral-500" />
                     {item.nextScheduleTitle} ·{" "}
                     {new Date(item.nextScheduleAt).toLocaleDateString("id-ID", {
                       day: "numeric",
@@ -422,7 +422,7 @@ export function PipelineBoard({
                     })}
                   </span>
                 ) : (
-                  <span className="text-zinc-400 tabular-nums">
+                  <span className="text-neutral-500 tabular-nums">
                     Diperbarui{" "}
                     {new Date(item.lastActivityAt).toLocaleDateString("id-ID", {
                       day: "numeric",
@@ -433,7 +433,7 @@ export function PipelineBoard({
 
                 <Link
                   href={`/applications/${item.id}`}
-                  className="font-medium text-zinc-900 dark:text-zinc-100 hover:underline"
+                  className="font-medium text-black dark:text-white hover:underline"
                 >
                   Detail &rarr;
                 </Link>
@@ -469,8 +469,8 @@ function FilterPill({
       onClick={onClick}
       className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border transition tabular-nums ${
         active
-          ? "bg-zinc-950 text-white border-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100"
-          : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+          ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white"
+          : "glass-subtle text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
       }`}
     >
       {label}
@@ -501,11 +501,11 @@ function AddApplicationModal({
   }
 
   const inputClass =
-    "w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950 px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-100/15 focus:border-zinc-900 dark:focus:border-zinc-300 transition";
+    "w-full rounded-xl glass-subtle px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition";
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl glass-modal p-5 sm:p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-semibold tracking-tight">
             Tambah Lamaran Baru
@@ -513,14 +513,14 @@ function AddApplicationModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            className="p-1.5 rounded-lg text-neutral-500 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {error ? (
-          <div className="mb-4 p-3 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-300 text-xs">
+          <div className="mb-4 p-3 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs font-medium">
             {error}
           </div>
         ) : null}
@@ -528,7 +528,7 @@ function AddApplicationModal({
         <form action={handleSubmit} className="space-y-3.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Perusahaan *
               </label>
               <input
@@ -539,7 +539,7 @@ function AddApplicationModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Posisi *
               </label>
               <input
@@ -553,7 +553,7 @@ function AddApplicationModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Status Awal
               </label>
               <select
@@ -562,14 +562,18 @@ function AddApplicationModal({
                 className={inputClass}
               >
                 {APPLICATION_STATUSES.map((st) => (
-                  <option key={st} value={st}>
+                  <option
+                    key={st}
+                    value={st}
+                    className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+                  >
                     {STATUS_LABELS[st]}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Sistem Kerja
               </label>
               <select
@@ -578,7 +582,11 @@ function AddApplicationModal({
                 className={inputClass}
               >
                 {WORK_MODES.map((wm) => (
-                  <option key={wm} value={wm}>
+                  <option
+                    key={wm}
+                    value={wm}
+                    className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+                  >
                     {WORK_MODE_LABELS[wm]}
                   </option>
                 ))}
@@ -588,7 +596,7 @@ function AddApplicationModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Lokasi / Kota
               </label>
               <input
@@ -598,7 +606,7 @@ function AddApplicationModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Sumber Lowongan
               </label>
               <input
@@ -610,7 +618,7 @@ function AddApplicationModal({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               URL Lowongan
             </label>
             <input
@@ -623,7 +631,7 @@ function AddApplicationModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Gaji Min (IDR)
               </label>
               <input
@@ -634,7 +642,7 @@ function AddApplicationModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Gaji Max (IDR)
               </label>
               <input
@@ -647,13 +655,22 @@ function AddApplicationModal({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               Versi CV / Dokumen yang Dikirim
             </label>
             <select name="documentId" defaultValue="" className={inputClass}>
-              <option value="">Belum ditautkan</option>
+              <option
+                value=""
+                className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+              >
+                Belum ditautkan
+              </option>
               {documents.map((doc) => (
-                <option key={doc.id} value={doc.id}>
+                <option
+                  key={doc.id}
+                  value={doc.id}
+                  className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+                >
                   {doc.label}
                 </option>
               ))}
@@ -661,7 +678,7 @@ function AddApplicationModal({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               Catatan
             </label>
             <textarea
@@ -676,14 +693,14 @@ function AddApplicationModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+              className="px-4 py-2 rounded-xl glass-subtle text-xs font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 disabled:opacity-60 text-xs font-medium transition"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black disabled:opacity-60 text-xs font-medium transition"
             >
               {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
               Simpan Lamaran

@@ -3,10 +3,10 @@
 
 :root {
   color-scheme: light;
-  --background: #fafafa;
-  --foreground: #09090b;
-  --surface: #ffffff;
-  --border-subtle: #e4e4e7;
+  --background: #f5f5f5;
+  --foreground: #050505;
+  --surface: rgba(255, 255, 255, 0.72);
+  --border-subtle: rgba(0, 0, 0, 0.09);
 }
 
 @theme inline {
@@ -16,10 +16,10 @@
 
 :root.dark {
   color-scheme: dark;
-  --background: #09090b;
+  --background: #030303;
   --foreground: #fafafa;
-  --surface: #121215;
-  --border-subtle: #27272a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border-subtle: rgba(255, 255, 255, 0.1);
 }
 
 html {
@@ -42,12 +42,111 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Subtle architectural grid background for hero & auth canvas */
-.bg-grid-neutral {
-  background-size: 32px 32px;
+/* Monochrome ambient depth canvas so frosted glass surfaces stay crisp */
+.glass-canvas {
+  background-color: #f5f5f5;
   background-image:
-    linear-gradient(to right, rgba(113, 113, 122, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(113, 113, 122, 0.06) 1px, transparent 1px);
+    radial-gradient(
+      900px circle at 12% -10%,
+      rgba(0, 0, 0, 0.065),
+      transparent 55%
+    ),
+    radial-gradient(
+      760px circle at 88% 12%,
+      rgba(0, 0, 0, 0.04),
+      transparent 52%
+    ),
+    radial-gradient(
+      700px circle at 50% 100%,
+      rgba(0, 0, 0, 0.035),
+      transparent 55%
+    );
+  background-attachment: fixed;
+}
+
+:root.dark .glass-canvas {
+  background-color: #030303;
+  background-image:
+    radial-gradient(
+      920px circle at 12% -10%,
+      rgba(255, 255, 255, 0.085),
+      transparent 55%
+    ),
+    radial-gradient(
+      760px circle at 88% 12%,
+      rgba(255, 255, 255, 0.05),
+      transparent 52%
+    ),
+    radial-gradient(
+      720px circle at 50% 100%,
+      rgba(255, 255, 255, 0.035),
+      transparent 55%
+    );
+  background-attachment: fixed;
+}
+
+/* Primary frosted glass card / container */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 10px 30px -18px rgba(0, 0, 0, 0.12);
+}
+
+:root.dark .glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 14px 36px -18px rgba(0, 0, 0, 0.85);
+}
+
+/* Nested subtle frosted glass surface */
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+:root.dark .glass-subtle {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* High-opacity frosted glass for modals & drawers */
+.glass-modal {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(28px) saturate(135%);
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 64px -20px rgba(0, 0, 0, 0.22);
+}
+
+:root.dark .glass-modal {
+  background: rgba(10, 10, 10, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 28px 70px -20px rgba(0, 0, 0, 0.95);
+}
+
+/* Frosted navigation bar / sidebar / mobile dock */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+}
+
+:root.dark .glass-nav {
+  background: rgba(5, 5, 5, 0.72);
 }
 
 /* Minimal scrollbar */
@@ -61,10 +160,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(161, 161, 170, 0.35);
+  background: rgba(128, 128, 128, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 161, 170, 0.55);
+  background: rgba(128, 128, 128, 0.5);
 }

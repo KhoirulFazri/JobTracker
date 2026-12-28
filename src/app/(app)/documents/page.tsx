@@ -12,7 +12,7 @@ export default function DocumentsPage() {
         <h1 className="text-2xl font-semibold tracking-tight">
           Document Vault
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+        <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
           Simpan berbagai versi CV, Cover Letter, dan portofolio di cloud
           storage lalu tautkan ke lamaran spesifik.
         </p>
@@ -20,7 +20,7 @@ export default function DocumentsPage() {
 
       <Suspense
         fallback={
-          <div className="h-72 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-72 rounded-2xl glass-panel animate-pulse" />
         }
       >
         <DocumentsContent />

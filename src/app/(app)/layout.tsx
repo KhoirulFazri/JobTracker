@@ -20,12 +20,12 @@ export default function AuthenticatedAppLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-zinc-50 dark:bg-zinc-950">
+    <div className="min-h-screen flex flex-col md:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60">
-        <div className="h-16 px-5 flex items-center justify-between border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 glass-nav border-r border-black/10 dark:border-white/10">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-black/10 dark:border-white/10">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
               <Briefcase className="h-4 w-4" />
             </div>
             <span className="font-semibold text-base tracking-tight">
@@ -37,10 +37,10 @@ export default function AuthenticatedAppLayout({
 
         <SidebarNav />
 
-        <div className="p-3 border-t border-zinc-200/70 dark:border-zinc-800/70 space-y-1.5">
+        <div className="p-3 border-t border-black/10 dark:border-white/10 space-y-1.5">
           <Suspense
             fallback={
-              <div className="h-14 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 animate-pulse" />
+              <div className="h-14 rounded-xl bg-black/5 dark:bg-white/5 animate-pulse" />
             }
           >
             <SidebarUserCard />
@@ -56,7 +56,7 @@ export default function AuthenticatedAppLayout({
             <ThemeToggle />
             <Suspense
               fallback={
-                <div className="h-6 w-20 rounded-full bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
+                <div className="h-6 w-20 rounded-full bg-black/5 dark:bg-white/5 animate-pulse" />
               }
             >
               <MobileActiveBadge />
@@ -102,16 +102,16 @@ async function SidebarUserCard() {
   const initial = (name.trim()[0] || "U").toUpperCase();
 
   return (
-    <div className="rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-3 flex items-center gap-2.5">
-      <div className="h-8 w-8 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center text-xs font-semibold shrink-0">
+    <div className="rounded-xl glass-subtle p-3 flex items-center gap-2.5">
+      <div className="h-8 w-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-xs font-semibold shrink-0">
         {initial}
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold truncate">{name}</p>
-        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
           {email}
         </p>
-        <p className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mt-0.5 tabular-nums">
+        <p className="text-[11px] font-medium text-neutral-700 dark:text-neutral-300 mt-0.5 tabular-nums">
           {activeCount} lamaran aktif
         </p>
       </div>
@@ -124,9 +124,9 @@ async function MobileActiveBadge() {
   return (
     <Link
       href="/settings"
-      className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 tabular-nums"
+      className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full glass-subtle tabular-nums"
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+      <span className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white" />
       {activeCount} aktif
     </Link>
   );

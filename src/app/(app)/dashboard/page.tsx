@@ -33,14 +33,14 @@ export default function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Ringkasan</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
             Metrik konversi dihitung dari seluruh riwayat status sejak awal,
             bukan hanya status terakhir.
           </p>
         </div>
         <Link
           href="/applications"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 font-medium px-4 py-2.5 text-sm shadow-2xs transition"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 py-2.5 text-sm transition"
         >
           Buka Pipeline
           <ArrowRight className="h-4 w-4" />
@@ -54,11 +54,11 @@ export default function DashboardPage() {
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="h-28 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse"
+                  className="h-28 rounded-2xl glass-panel animate-pulse"
                 />
               ))}
             </div>
-            <div className="h-64 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
+            <div className="h-64 rounded-2xl glass-panel animate-pulse" />
           </div>
         }
       >
@@ -143,12 +143,12 @@ async function DashboardAnalyticsContent() {
 
       {/* Funnel + Non-Active Separation */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="lg:col-span-2 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6">
+        <div className="lg:col-span-2 rounded-2xl glass-panel p-5 sm:p-6">
           <div className="mb-5">
             <h2 className="font-semibold text-base tracking-tight">
               Funnel Konversi Riwayat Status
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
               Lamaran yang pernah masuk interview lalu berakhir Rejected atau
               Ghosted tetap dihitung pada tahapan Interview.
             </p>
@@ -159,19 +159,19 @@ async function DashboardAnalyticsContent() {
               label="Lamaran Terkirim"
               count={analytics.submittedApplications}
               base={analytics.submittedApplications}
-              barClass="bg-zinc-900 dark:bg-zinc-100"
+              barClass="bg-black dark:bg-white"
             />
             <FunnelBar
               label="Mencapai Screening / Respons HR"
               count={analytics.everScreenedCount}
               base={analytics.submittedApplications}
-              barClass="bg-zinc-700 dark:bg-zinc-300"
+              barClass="bg-neutral-700 dark:bg-neutral-300"
             />
             <FunnelBar
               label="Mencapai Interview / Technical Test"
               count={analytics.everInterviewedCount}
               base={analytics.submittedApplications}
-              barClass="bg-zinc-500 dark:bg-zinc-400"
+              barClass="bg-neutral-500 dark:bg-neutral-400"
             />
             <FunnelBar
               label="Mendapat Offer"
@@ -183,12 +183,12 @@ async function DashboardAnalyticsContent() {
         </div>
 
         {/* Rejected vs Ghosted vs Wishlist */}
-        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 flex flex-col justify-between">
+        <div className="rounded-2xl glass-panel p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <h2 className="font-semibold text-base tracking-tight">
               Arsip & Non-Aktif
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
               Pemisahan antara penolakan resmi, tanpa kabar, dan daftar incaran.
             </p>
 
@@ -214,7 +214,7 @@ async function DashboardAnalyticsContent() {
             </div>
           </div>
 
-          <p className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+          <p className="text-[11px] text-neutral-500 mt-4 pt-3 border-t border-black/10 dark:border-white/10">
             Total keseluruhan {analytics.totalApplications} lamaran tercatat di
             workspace.
           </p>
@@ -223,23 +223,23 @@ async function DashboardAnalyticsContent() {
 
       {/* Upcoming Interviews & Status History */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6">
+        <div className="rounded-2xl glass-panel p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
-              <CalendarClock className="h-4 w-4 text-zinc-500" />
+              <CalendarClock className="h-4 w-4 text-neutral-500" />
               Jadwal Mendatang
             </h2>
             <Link
               href="/schedules"
-              className="text-xs font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 transition"
+              className="text-xs font-medium text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white transition"
             >
               Semua jadwal &rarr;
             </Link>
           </div>
 
           {upcomingSchedules.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 py-8 px-4 text-center">
-              <p className="text-xs text-zinc-500">
+            <div className="rounded-xl border border-dashed border-black/15 dark:border-white/15 py-8 px-4 text-center">
+              <p className="text-xs text-neutral-500">
                 Belum ada jadwal interview atau tes teknis terdekat.
               </p>
             </div>
@@ -250,10 +250,10 @@ async function DashboardAnalyticsContent() {
                 return (
                   <div
                     key={sched.id}
-                    className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/40 flex items-center justify-between gap-3"
+                    className="p-3.5 rounded-xl glass-subtle flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <span className="inline-block text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
+                      <span className="inline-block text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.05] text-neutral-700 dark:text-neutral-300">
                         {SCHEDULE_STAGE_LABELS[sched.stage]}
                       </span>
                       <Link
@@ -262,7 +262,7 @@ async function DashboardAnalyticsContent() {
                       >
                         {sched.title}
                       </Link>
-                      <p className="text-xs text-zinc-500 truncate">
+                      <p className="text-xs text-neutral-500 truncate">
                         {app
                           ? `${app.companyName} · ${app.position}`
                           : "Lamaran"}
@@ -275,7 +275,7 @@ async function DashboardAnalyticsContent() {
                           month: "short",
                         })}
                       </p>
-                      <p className="text-[11px] text-zinc-500">
+                      <p className="text-[11px] text-neutral-500">
                         {sched.scheduledAt.toLocaleTimeString("id-ID", {
                           hour: "2-digit",
                           minute: "2-digit",
@@ -286,7 +286,7 @@ async function DashboardAnalyticsContent() {
                           href={sched.locationOrLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-0.5 text-[11px] font-medium text-zinc-900 dark:text-zinc-100 hover:underline mt-0.5"
+                          className="inline-flex items-center gap-0.5 text-[11px] font-medium text-black dark:text-white hover:underline mt-0.5"
                         >
                           Buka
                           <ArrowUpRight className="h-3 w-3" />
@@ -300,22 +300,22 @@ async function DashboardAnalyticsContent() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6">
+        <div className="rounded-2xl glass-panel p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
-              <History className="h-4 w-4 text-zinc-500" />
+              <History className="h-4 w-4 text-neutral-500" />
               Aktivitas Status Terbaru
             </h2>
           </div>
 
           {recentTransitions.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 py-8 px-4 text-center">
-              <p className="text-xs text-zinc-500">
+            <div className="rounded-xl border border-dashed border-black/15 dark:border-white/15 py-8 px-4 text-center">
+              <p className="text-xs text-neutral-500">
                 Belum ada riwayat perubahan status lamaran.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+            <div className="divide-y divide-black/10 dark:divide-white/10">
               {recentTransitions.map((h) => {
                 const app = appMap.get(h.applicationId);
                 return (
@@ -340,7 +340,7 @@ async function DashboardAnalyticsContent() {
                             >
                               {STATUS_LABELS[h.fromStatus]}
                             </span>
-                            <span className="text-zinc-400">&rarr;</span>
+                            <span className="text-neutral-400">&rarr;</span>
                           </>
                         ) : null}
                         <span
@@ -350,7 +350,7 @@ async function DashboardAnalyticsContent() {
                         </span>
                       </div>
                     </div>
-                    <time className="text-[11px] text-zinc-400 shrink-0 tabular-nums">
+                    <time className="text-[11px] text-neutral-500 shrink-0 tabular-nums">
                       {h.changedAt.toLocaleDateString("id-ID", {
                         day: "numeric",
                         month: "short",
@@ -379,19 +379,21 @@ function KpiCard({
   subtext: string;
 }) {
   return (
-    <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 shadow-2xs">
+    <div className="rounded-2xl glass-panel p-5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
           {label}
         </span>
-        <div className="h-8 w-8 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
+        <div className="h-8 w-8 rounded-lg glass-subtle text-black dark:text-white flex items-center justify-center">
           {icon}
         </div>
       </div>
       <p className="text-2xl font-semibold tracking-tight tabular-nums mt-2.5">
         {value}
       </p>
-      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">{subtext}</p>
+      <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+        {subtext}
+      </p>
     </div>
   );
 }
@@ -411,15 +413,15 @@ function FunnelBar({
   return (
     <div>
       <div className="flex justify-between text-xs mb-1.5">
-        <span className="font-medium text-zinc-700 dark:text-zinc-300">
+        <span className="font-medium text-neutral-700 dark:text-neutral-300">
           {label}
         </span>
-        <span className="tabular-nums text-zinc-500 dark:text-zinc-400">
-          <strong className="text-zinc-900 dark:text-zinc-100">{count}</strong>{" "}
-          ({pct}%)
+        <span className="tabular-nums text-neutral-500 dark:text-neutral-400">
+          <strong className="text-black dark:text-white">{count}</strong> ({pct}
+          %)
         </span>
       </div>
-      <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+      <div className="h-2 w-full rounded-full bg-black/[0.07] dark:bg-white/[0.1] overflow-hidden">
         <div
           className={`h-full rounded-full transition-all ${barClass}`}
           style={{ width: `${Math.min(100, pct)}%` }}
@@ -441,12 +443,12 @@ function ArchiveRow({
   count: number;
 }) {
   return (
-    <div className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 flex items-center justify-between gap-3">
+    <div className="p-3.5 rounded-xl glass-subtle flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 min-w-0">
         <span className={`h-2 w-2 rounded-full shrink-0 ${dotClass}`} />
         <div className="min-w-0">
           <p className="text-sm font-medium">{title}</p>
-          <p className="text-[11px] text-zinc-500 truncate">{subtitle}</p>
+          <p className="text-[11px] text-neutral-500 truncate">{subtitle}</p>
         </div>
       </div>
       <span className="text-lg font-semibold tabular-nums">{count}</span>

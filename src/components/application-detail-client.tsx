@@ -100,7 +100,9 @@ export function ApplicationDetailClient({
   const [showContactForm, setShowContactForm] = useState(false);
 
   const inputClass =
-    "w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950 px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-100/15 focus:border-zinc-900 dark:focus:border-zinc-300 transition";
+    "w-full rounded-xl glass-subtle px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition";
+  const optionClass =
+    "bg-white text-black dark:bg-neutral-950 dark:text-white";
 
   function handleSaveDetails(formData: FormData) {
     setMessage(null);
@@ -158,8 +160,8 @@ export function ApplicationDetailClient({
           <div
             className={`p-3.5 rounded-xl text-xs font-medium border ${
               message.type === "ok"
-                ? "bg-emerald-50/80 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-300"
-                : "bg-rose-50/80 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-900 dark:text-rose-300"
+                ? "glass-panel border-black/25 dark:border-white/25"
+                : "border-black/40 dark:border-white/40 bg-black/[0.06] dark:bg-white/[0.08]"
             }`}
           >
             {message.text}
@@ -169,18 +171,18 @@ export function ApplicationDetailClient({
         {/* Main Details Card */}
         <form
           action={handleSaveDetails}
-          className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 space-y-4 shadow-2xs"
+          className="rounded-2xl glass-panel p-5 sm:p-6 space-y-4"
         >
           <input type="hidden" name="applicationId" value={application.id} />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10">
             <h2 className="font-semibold text-base tracking-tight">
               Informasi Lamaran
             </h2>
             <button
               type="button"
               onClick={handleDeleteApplication}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 px-2.5 py-1.5 rounded-lg transition"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] px-2.5 py-1.5 rounded-lg transition"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Hapus Lamaran
@@ -189,7 +191,7 @@ export function ApplicationDetailClient({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Perusahaan
               </label>
               <input
@@ -200,7 +202,7 @@ export function ApplicationDetailClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Posisi
               </label>
               <input
@@ -214,7 +216,7 @@ export function ApplicationDetailClient({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Status
               </label>
               <select
@@ -223,14 +225,14 @@ export function ApplicationDetailClient({
                 className={inputClass}
               >
                 {APPLICATION_STATUSES.map((st) => (
-                  <option key={st} value={st}>
+                  <option key={st} value={st} className={optionClass}>
                     {STATUS_LABELS[st]}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Sistem Kerja
               </label>
               <select
@@ -239,14 +241,14 @@ export function ApplicationDetailClient({
                 className={inputClass}
               >
                 {WORK_MODES.map((wm) => (
-                  <option key={wm} value={wm}>
+                  <option key={wm} value={wm} className={optionClass}>
                     {WORK_MODE_LABELS[wm]}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Lokasi
               </label>
               <input
@@ -260,7 +262,7 @@ export function ApplicationDetailClient({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 URL Lowongan
               </label>
               <input
@@ -272,7 +274,7 @@ export function ApplicationDetailClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Sumber
               </label>
               <input
@@ -286,7 +288,7 @@ export function ApplicationDetailClient({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Gaji Min (IDR)
               </label>
               <input
@@ -297,7 +299,7 @@ export function ApplicationDetailClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Gaji Max (IDR)
               </label>
               <input
@@ -308,7 +310,7 @@ export function ApplicationDetailClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Dokumen CV Tertaut
               </label>
               <select
@@ -316,9 +318,11 @@ export function ApplicationDetailClient({
                 defaultValue={application.documentId ?? ""}
                 className={inputClass}
               >
-                <option value="">Tidak ada dokumen</option>
+                <option value="" className={optionClass}>
+                  Tidak ada dokumen
+                </option>
                 {documents.map((d) => (
-                  <option key={d.id} value={d.id}>
+                  <option key={d.id} value={d.id} className={optionClass}>
                     {d.label}
                   </option>
                 ))}
@@ -327,7 +331,7 @@ export function ApplicationDetailClient({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               Catatan Persiapan & Riset Perusahaan
             </label>
             <textarea
@@ -340,7 +344,7 @@ export function ApplicationDetailClient({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               Catatan Perubahan Status (opsional bila mengubah status)
             </label>
             <input
@@ -354,7 +358,7 @@ export function ApplicationDetailClient({
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 disabled:opacity-60 font-medium px-5 py-2.5 text-sm transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black disabled:opacity-60 font-medium px-5 py-2.5 text-sm transition"
             >
               {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Simpan Perubahan
@@ -363,14 +367,14 @@ export function ApplicationDetailClient({
         </form>
 
         {/* Multi-Schedules Section */}
-        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-2xs">
+        <div className="rounded-2xl glass-panel p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div>
               <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
-                <CalendarClock className="h-4 w-4 text-zinc-500" />
+                <CalendarClock className="h-4 w-4 text-neutral-500" />
                 Jadwal Tahapan ({schedules.length})
               </h2>
-              <p className="text-xs text-zinc-500 mt-0.5">
+              <p className="text-xs text-neutral-500 mt-0.5">
                 HR, Technical Test, hingga User Interview. Pengingat dikirim via
                 email.
               </p>
@@ -378,7 +382,7 @@ export function ApplicationDetailClient({
             <button
               type="button"
               onClick={() => setShowScheduleForm((v) => !v)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 px-3.5 py-2 rounded-xl transition"
+              className="inline-flex items-center gap-1.5 text-xs font-medium bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black px-3.5 py-2 rounded-xl transition"
             >
               <Plus className="h-3.5 w-3.5" />
               Tambah Jadwal
@@ -388,7 +392,7 @@ export function ApplicationDetailClient({
           {showScheduleForm ? (
             <form
               action={handleAddSchedule}
-              className="mb-5 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-3"
+              className="mb-5 p-4 rounded-xl glass-subtle space-y-3"
             >
               <input
                 type="hidden"
@@ -406,7 +410,7 @@ export function ApplicationDetailClient({
                     className={inputClass}
                   >
                     {SCHEDULE_STAGES.map((st) => (
-                      <option key={st} value={st}>
+                      <option key={st} value={st} className={optionClass}>
                         {SCHEDULE_STAGE_LABELS[st]}
                       </option>
                     ))}
@@ -464,14 +468,14 @@ export function ApplicationDetailClient({
                 <button
                   type="button"
                   onClick={() => setShowScheduleForm(false)}
-                  className="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                  className="text-xs font-medium px-3 py-1.5 rounded-lg glass-subtle hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="text-xs font-medium px-4 py-1.5 rounded-lg bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 transition"
+                  className="text-xs font-medium px-4 py-1.5 rounded-lg bg-black text-white dark:bg-white dark:text-black transition"
                 >
                   Simpan Jadwal
                 </button>
@@ -480,7 +484,7 @@ export function ApplicationDetailClient({
           ) : null}
 
           {schedules.length === 0 ? (
-            <p className="text-xs text-zinc-500 py-5 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl">
+            <p className="text-xs text-neutral-500 py-5 text-center border border-dashed border-black/15 dark:border-white/15 rounded-xl">
               Belum ada jadwal pada lamaran ini.
             </p>
           ) : (
@@ -488,10 +492,8 @@ export function ApplicationDetailClient({
               {schedules.map((sched) => (
                 <div
                   key={sched.id}
-                  className={`flex items-start justify-between gap-3 p-3.5 rounded-xl border ${
-                    sched.completed
-                      ? "bg-zinc-50/70 dark:bg-zinc-950/40 border-zinc-200/70 dark:border-zinc-800/70 opacity-70"
-                      : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
+                  className={`flex items-start justify-between gap-3 p-3.5 rounded-xl glass-subtle ${
+                    sched.completed ? "opacity-60" : ""
                   }`}
                 >
                   <div className="flex items-start gap-2.5 min-w-0">
@@ -505,7 +507,7 @@ export function ApplicationDetailClient({
                           );
                         })
                       }
-                      className="mt-0.5 text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-100 shrink-0 transition"
+                      className="mt-0.5 text-neutral-500 hover:text-black dark:hover:text-white shrink-0 transition"
                       title={
                         sched.completed
                           ? "Tandai belum selesai"
@@ -513,18 +515,18 @@ export function ApplicationDetailClient({
                       }
                     >
                       {sched.completed ? (
-                        <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                        <CheckCircle2 className="h-5 w-5 text-black dark:text-white" />
                       ) : (
                         <Circle className="h-5 w-5" />
                       )}
                     </button>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">
+                        <span className="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.05] text-neutral-700 dark:text-neutral-300">
                           {SCHEDULE_STAGE_LABELS[sched.stage]}
                         </span>
                         {sched.reminderSentAt ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-neutral-700 dark:text-neutral-300">
                             <Mail className="h-3 w-3" />
                             Email pengingat terkirim
                           </span>
@@ -532,12 +534,12 @@ export function ApplicationDetailClient({
                       </div>
                       <p
                         className={`text-sm font-semibold mt-1 ${
-                          sched.completed ? "line-through text-zinc-500" : ""
+                          sched.completed ? "line-through text-neutral-500" : ""
                         }`}
                       >
                         {sched.title}
                       </p>
-                      <p className="text-xs text-zinc-500 mt-0.5 tabular-nums">
+                      <p className="text-xs text-neutral-500 mt-0.5 tabular-nums">
                         {new Date(sched.scheduledAt).toLocaleString("id-ID", {
                           weekday: "short",
                           day: "numeric",
@@ -548,7 +550,7 @@ export function ApplicationDetailClient({
                         })}
                       </p>
                       {sched.locationOrLink ? (
-                        <p className="text-xs text-zinc-800 dark:text-zinc-200 mt-1 break-all">
+                        <p className="text-xs text-neutral-800 dark:text-neutral-200 mt-1 break-all">
                           {sched.locationOrLink.startsWith("http") ? (
                             <a
                               href={sched.locationOrLink}
@@ -565,7 +567,7 @@ export function ApplicationDetailClient({
                         </p>
                       ) : null}
                       {sched.notes ? (
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
                           {sched.notes}
                         </p>
                       ) : null}
@@ -579,7 +581,7 @@ export function ApplicationDetailClient({
                         await deleteScheduleAction(sched.id);
                       })
                     }
-                    className="text-zinc-400 hover:text-rose-600 p-1 transition"
+                    className="text-neutral-400 hover:text-black dark:hover:text-white p-1 transition"
                     title="Hapus jadwal"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -591,16 +593,16 @@ export function ApplicationDetailClient({
         </div>
 
         {/* Contacts Section */}
-        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-2xs">
+        <div className="rounded-2xl glass-panel p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
-              <UserPlus className="h-4 w-4 text-zinc-500" />
+              <UserPlus className="h-4 w-4 text-neutral-500" />
               Kontak HR / Recruiter ({contacts.length})
             </h2>
             <button
               type="button"
               onClick={() => setShowContactForm((v) => !v)}
-              className="text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:underline"
+              className="text-xs font-medium text-black dark:text-white hover:underline"
             >
               + Tambah Kontak
             </button>
@@ -609,7 +611,7 @@ export function ApplicationDetailClient({
           {showContactForm ? (
             <form
               action={handleAddContact}
-              className="mb-4 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-3"
+              className="mb-4 p-4 rounded-xl glass-subtle space-y-3"
             >
               <input
                 type="hidden"
@@ -644,13 +646,13 @@ export function ApplicationDetailClient({
                 <button
                   type="button"
                   onClick={() => setShowContactForm(false)}
-                  className="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800"
+                  className="text-xs font-medium px-3 py-1.5 rounded-lg glass-subtle"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="text-xs font-medium px-4 py-1.5 rounded-lg bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                  className="text-xs font-medium px-4 py-1.5 rounded-lg bg-black text-white dark:bg-white dark:text-black"
                 >
                   Simpan Kontak
                 </button>
@@ -659,7 +661,7 @@ export function ApplicationDetailClient({
           ) : null}
 
           {contacts.length === 0 ? (
-            <p className="text-xs text-zinc-500 text-center py-4 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl">
+            <p className="text-xs text-neutral-500 text-center py-4 border border-dashed border-black/15 dark:border-white/15 rounded-xl">
               Belum ada kontak tersimpan.
             </p>
           ) : (
@@ -667,15 +669,15 @@ export function ApplicationDetailClient({
               {contacts.map((c) => (
                 <div
                   key={c.id}
-                  className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/40 flex items-start justify-between gap-2"
+                  className="p-3.5 rounded-xl glass-subtle flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0 text-xs">
                     <p className="font-semibold text-sm truncate">{c.name}</p>
                     {c.role ? (
-                      <p className="text-zinc-500 truncate">{c.role}</p>
+                      <p className="text-neutral-500 truncate">{c.role}</p>
                     ) : null}
                     {c.email ? (
-                      <p className="text-zinc-800 dark:text-zinc-200 truncate mt-1">
+                      <p className="text-neutral-800 dark:text-neutral-200 truncate mt-1">
                         {c.email}
                       </p>
                     ) : null}
@@ -684,7 +686,7 @@ export function ApplicationDetailClient({
                         href={c.linkedinUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-medium text-zinc-900 dark:text-zinc-100 hover:underline inline-block mt-0.5"
+                        className="font-medium text-black dark:text-white hover:underline inline-block mt-0.5"
                       >
                         Profil LinkedIn &rarr;
                       </a>
@@ -697,7 +699,7 @@ export function ApplicationDetailClient({
                         await deleteContactAction(c.id, application.id);
                       })
                     }
-                    className="text-zinc-400 hover:text-rose-600 transition"
+                    className="text-neutral-400 hover:text-black dark:hover:text-white transition"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -710,20 +712,20 @@ export function ApplicationDetailClient({
 
       {/* Right Column: Complete Status History Timeline */}
       <div className="space-y-6">
-        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-2xs">
+        <div className="rounded-2xl glass-panel p-5 sm:p-6">
           <h2 className="font-semibold text-base tracking-tight flex items-center gap-2 mb-1">
-            <History className="h-4 w-4 text-zinc-500" />
+            <History className="h-4 w-4 text-neutral-500" />
             Riwayat Status Sejak Awal
           </h2>
-          <p className="text-xs text-zinc-500 mb-5">
+          <p className="text-xs text-neutral-500 mb-5">
             Digunakan untuk menghitung rasio interview secara akurat walau
             status akhir berubah.
           </p>
 
-          <ol className="relative border-l border-zinc-200 dark:border-zinc-800 ml-2.5 space-y-5">
+          <ol className="relative border-l border-black/15 dark:border-white/15 ml-2.5 space-y-5">
             {history.map((h) => (
               <li key={h.id} className="ml-4">
-                <div className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100 ring-4 ring-white dark:ring-zinc-900" />
+                <div className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-black dark:bg-white ring-4 ring-white/80 dark:ring-black/80" />
                 <div className="flex flex-wrap items-center gap-1.5">
                   {h.fromStatus ? (
                     <>
@@ -732,7 +734,7 @@ export function ApplicationDetailClient({
                       >
                         {STATUS_LABELS[h.fromStatus]}
                       </span>
-                      <span className="text-xs text-zinc-400">&rarr;</span>
+                      <span className="text-xs text-neutral-400">&rarr;</span>
                     </>
                   ) : null}
                   <span
@@ -742,11 +744,11 @@ export function ApplicationDetailClient({
                   </span>
                 </div>
                 {h.note ? (
-                  <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-1">
+                  <p className="text-xs text-neutral-700 dark:text-neutral-300 mt-1">
                     {h.note}
                   </p>
                 ) : null}
-                <time className="block text-[11px] text-zinc-400 mt-0.5 tabular-nums">
+                <time className="block text-[11px] text-neutral-500 mt-0.5 tabular-nums">
                   {new Date(h.changedAt).toLocaleString("id-ID", {
                     day: "numeric",
                     month: "short",

@@ -22,29 +22,29 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
 
 export const STATUS_BADGE_CLASSES: Record<ApplicationStatus, string> = {
   wishlist:
-    "bg-zinc-100 text-zinc-700 border-zinc-200/90 dark:bg-zinc-800/80 dark:text-zinc-300 dark:border-zinc-700/80",
+    "bg-black/[0.04] text-neutral-700 border-black/15 dark:bg-white/[0.06] dark:text-neutral-300 dark:border-white/15",
   applied:
-    "bg-zinc-900/5 text-zinc-900 border-zinc-300/90 dark:bg-zinc-100/10 dark:text-zinc-100 dark:border-zinc-700",
+    "bg-blue-500/10 text-blue-700 border-blue-500/25 dark:bg-blue-400/15 dark:text-blue-300 dark:border-blue-400/25",
   screening:
-    "bg-sky-50/80 text-sky-900 border-sky-200/80 dark:bg-sky-950/35 dark:text-sky-300 dark:border-sky-900/60",
+    "bg-cyan-500/10 text-cyan-800 border-cyan-500/25 dark:bg-cyan-400/15 dark:text-cyan-300 dark:border-cyan-400/25",
   interview:
-    "bg-amber-50/80 text-amber-900 border-amber-200/80 dark:bg-amber-950/35 dark:text-amber-300 dark:border-amber-900/60",
+    "bg-amber-500/12 text-amber-800 border-amber-500/30 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/30",
   offer:
-    "bg-emerald-50/80 text-emerald-900 border-emerald-200/80 dark:bg-emerald-950/35 dark:text-emerald-300 dark:border-emerald-900/60",
+    "bg-emerald-500/12 text-emerald-800 border-emerald-500/30 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/30",
   rejected:
-    "bg-rose-50/80 text-rose-900 border-rose-200/80 dark:bg-rose-950/35 dark:text-rose-300 dark:border-rose-900/60",
+    "bg-rose-500/12 text-rose-800 border-rose-500/30 dark:bg-rose-400/15 dark:text-rose-300 dark:border-rose-400/30",
   ghosted:
-    "bg-zinc-100/60 text-zinc-500 border-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800",
+    "bg-neutral-500/10 text-neutral-500 border-neutral-500/20 dark:bg-white/[0.05] dark:text-neutral-400 dark:border-white/12",
 };
 
 export const STATUS_DOT_CLASSES: Record<ApplicationStatus, string> = {
-  wishlist: "bg-zinc-400",
-  applied: "bg-zinc-800 dark:bg-zinc-200",
-  screening: "bg-sky-500",
-  interview: "bg-amber-500",
-  offer: "bg-emerald-500",
-  rejected: "bg-rose-500",
-  ghosted: "bg-zinc-400 dark:bg-zinc-600",
+  wishlist: "bg-neutral-400 dark:bg-neutral-500",
+  applied: "bg-blue-500 dark:bg-blue-400",
+  screening: "bg-cyan-500 dark:bg-cyan-400",
+  interview: "bg-amber-500 dark:bg-amber-400",
+  offer: "bg-emerald-500 dark:bg-emerald-400",
+  rejected: "bg-rose-500 dark:bg-rose-400",
+  ghosted: "bg-neutral-400 dark:bg-neutral-600",
 };
 
 export const WORK_MODES = ["remote", "hybrid", "onsite"] as const;

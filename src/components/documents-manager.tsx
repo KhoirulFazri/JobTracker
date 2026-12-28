@@ -40,7 +40,7 @@ export function DocumentsManager({
   const [isPending, startTransition] = useTransition();
 
   const inputClass =
-    "w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950 px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-100/15 focus:border-zinc-900 dark:focus:border-zinc-300 transition";
+    "w-full rounded-xl glass-subtle px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition";
 
   function handleUpload(formData: FormData) {
     setError(null);
@@ -61,31 +61,31 @@ export function DocumentsManager({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Upload Form */}
-      <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 h-fit shadow-2xs">
+      <div className="rounded-2xl glass-panel p-5 sm:p-6 h-fit">
         <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
-          <Upload className="h-4 w-4 text-zinc-500" />
+          <Upload className="h-4 w-4 text-neutral-500" />
           Unggah Dokumen Baru
         </h2>
-        <p className="text-xs text-zinc-500 mt-1 tabular-nums">
+        <p className="text-xs text-neutral-500 mt-1 tabular-nums">
           {documents.length} dokumen tersimpan · Tanpa batas jumlah dokumen.
         </p>
 
         {!blobConfigured ? (
-          <div className="mt-4 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-xs text-amber-800 dark:text-amber-300">
+          <div className="mt-4 p-3 rounded-xl glass-subtle border border-black/20 dark:border-white/20 text-xs text-neutral-700 dark:text-neutral-300">
             <code>BLOB_READ_WRITE_TOKEN</code> belum diisi di environment.
             Hubungkan Vercel Blob agar fitur unggah aktif.
           </div>
         ) : null}
 
         {error ? (
-          <div className="mt-4 p-3 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-xs text-rose-800 dark:text-rose-300">
+          <div className="mt-4 p-3 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs font-medium">
             {error}
           </div>
         ) : null}
 
         <form action={handleUpload} className="mt-4 space-y-3.5">
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               Label Versi Dokumen *
             </label>
             <input
@@ -97,12 +97,16 @@ export function DocumentsManager({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               Kategori
             </label>
             <select name="category" defaultValue="cv" className={inputClass}>
               {DOCUMENT_CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>
+                <option
+                  key={cat}
+                  value={cat}
+                  className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+                >
                   {DOCUMENT_CATEGORY_LABELS[cat]}
                 </option>
               ))}
@@ -110,7 +114,7 @@ export function DocumentsManager({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
               File PDF / Word (maks. 4 MB) *
             </label>
             <input
@@ -118,14 +122,14 @@ export function DocumentsManager({
               type="file"
               required
               accept=".pdf,.doc,.docx,application/pdf"
-              className="w-full text-xs text-zinc-600 dark:text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border file:border-zinc-200 dark:file:border-zinc-800 file:font-medium file:bg-zinc-100 file:text-zinc-900 dark:file:bg-zinc-800 dark:file:text-zinc-100 hover:file:bg-zinc-200 transition"
+              className="w-full text-xs text-neutral-600 dark:text-neutral-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border file:border-black/15 dark:file:border-white/15 file:font-medium file:bg-black/[0.05] file:text-black dark:file:bg-white/[0.08] dark:file:text-white hover:file:bg-black/10 dark:hover:file:bg-white/15 transition"
             />
           </div>
 
           <button
             type="submit"
             disabled={isPending || !blobConfigured}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 disabled:opacity-50 font-medium py-2.5 text-sm transition"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black disabled:opacity-50 font-medium py-2.5 text-sm transition"
           >
             {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             {isPending ? "Mengunggah..." : "Simpan Dokumen"}
@@ -136,12 +140,12 @@ export function DocumentsManager({
       {/* Document List */}
       <div className="lg:col-span-2 space-y-3">
         {documents.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/30 p-12 text-center">
-            <FileText className="h-8 w-8 text-zinc-400 mx-auto mb-2.5" />
-            <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <div className="rounded-2xl border border-dashed border-black/20 dark:border-white/20 glass-subtle p-12 text-center">
+            <FileText className="h-8 w-8 text-neutral-400 mx-auto mb-2.5" />
+            <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
               Belum ada CV atau Cover Letter di Document Vault.
             </p>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-neutral-500 mt-1">
               Unggah versi CV kamu lalu tautkan ke masing-masing lamaran kerja.
             </p>
           </div>
@@ -149,10 +153,10 @@ export function DocumentsManager({
           documents.map((doc) => (
             <div
               key={doc.id}
-              className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs"
+              className="rounded-2xl glass-panel p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="flex items-start gap-3.5 min-w-0">
-                <div className="h-10 w-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-xl glass-subtle text-black dark:text-white flex items-center justify-center shrink-0">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -160,11 +164,11 @@ export function DocumentsManager({
                     <h3 className="font-semibold text-sm truncate">
                       {doc.label}
                     </h3>
-                    <span className="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300">
+                    <span className="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.05] text-neutral-700 dark:text-neutral-300">
                       {DOCUMENT_CATEGORY_LABELS[doc.category]}
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-500 truncate mt-0.5 tabular-nums">
+                  <p className="text-xs text-neutral-500 truncate mt-0.5 tabular-nums">
                     {doc.fileName} · {formatBytes(doc.sizeBytes)} · Diunggah{" "}
                     {new Date(doc.createdAt).toLocaleDateString("id-ID", {
                       day: "numeric",
@@ -172,8 +176,8 @@ export function DocumentsManager({
                       year: "numeric",
                     })}
                   </p>
-                  <p className="inline-flex items-center gap-1 text-xs font-medium text-zinc-700 dark:text-zinc-300 mt-1.5 tabular-nums">
-                    <Briefcase className="h-3.5 w-3.5 text-zinc-400" />
+                  <p className="inline-flex items-center gap-1 text-xs font-medium text-neutral-700 dark:text-neutral-300 mt-1.5 tabular-nums">
+                    <Briefcase className="h-3.5 w-3.5 text-neutral-500" />
                     Ditautkan pada {doc.linkedApplicationsCount} lamaran
                   </p>
                 </div>
@@ -184,7 +188,7 @@ export function DocumentsManager({
                   href={`/api/documents/${doc.id}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-xl glass-subtle hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Buka
@@ -198,7 +202,7 @@ export function DocumentsManager({
                       await deleteDocumentAction(doc.id);
                     });
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-medium px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+                  className="inline-flex items-center gap-1 text-xs font-medium px-3 py-2 rounded-xl text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Hapus

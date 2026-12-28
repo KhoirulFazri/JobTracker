@@ -12,7 +12,7 @@ export default function SchedulesPage() {
         <h1 className="text-2xl font-semibold tracking-tight">
           Agenda Interview & Tes
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+        <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
           Satu lamaran dapat memiliki banyak jadwal tahapan lengkap dengan
           pengingat email otomatis.
         </p>
@@ -20,7 +20,7 @@ export default function SchedulesPage() {
 
       <Suspense
         fallback={
-          <div className="h-80 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-80 rounded-2xl glass-panel animate-pulse" />
         }
       >
         <SchedulesContent />

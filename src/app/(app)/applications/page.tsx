@@ -17,7 +17,7 @@ export default function ApplicationsPage() {
         <h1 className="text-2xl font-semibold tracking-tight">
           Pipeline Lamaran
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+        <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
           Geser kartu di Kanban laptop atau perbarui status sekali sentuh di
           ponsel. Seluruh riwayat perubahan status tersimpan otomatis.
         </p>
@@ -25,7 +25,7 @@ export default function ApplicationsPage() {
 
       <Suspense
         fallback={
-          <div className="h-96 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-96 rounded-2xl glass-panel animate-pulse" />
         }
       >
         <ApplicationsPipelineContent />
