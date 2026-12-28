@@ -93,9 +93,15 @@ export function SchedulesManager({
           <div className="text-xs">
             <p className="font-semibold text-sm">
               Pengingat Email:{" "}
-              <span className="text-neutral-700 dark:text-neutral-300">
+              <span
+                className={
+                  emailRemindersEnabled
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : "text-neutral-500"
+                }
+              >
                 {emailRemindersEnabled
-                  ? `Aktif (${reminderHoursBefore} jam sebelum jadwal)`
+                  ? `Aktif (${reminderHoursBefore} jam sebelumnya)`
                   : "Nonaktif"}
               </span>
             </p>
@@ -125,9 +131,9 @@ export function SchedulesManager({
 
       {overdue.length > 0 ? (
         <section className="space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-black dark:text-white flex items-center gap-1.5">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400 flex items-center gap-1.5">
             <AlertTriangle className="h-3.5 w-3.5" />
-            Perlu Konfirmasi / Lewat Waktu ({overdue.length})
+            Lewat Waktu ({overdue.length})
           </h2>
           <div className="space-y-2.5">
             {overdue.map((item) => (
@@ -393,7 +399,7 @@ function ScheduleCard({
           className="mt-0.5 text-neutral-400 hover:text-black dark:hover:text-white shrink-0 transition"
         >
           {item.completed ? (
-            <CheckCircle2 className="h-5 w-5 text-black dark:text-white" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
           ) : (
             <Circle className="h-5 w-5" />
           )}
@@ -470,7 +476,7 @@ function ScheduleCard({
         type="button"
         disabled={isPending}
         onClick={onDelete}
-        className="text-neutral-400 hover:text-black dark:hover:text-white p-1 shrink-0 transition"
+        className="text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 p-1 shrink-0 transition"
         title="Hapus jadwal"
       >
         <Trash2 className="h-4 w-4" />

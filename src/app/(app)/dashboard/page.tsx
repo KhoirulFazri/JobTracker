@@ -34,17 +34,25 @@ export default function DashboardPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Ringkasan</h1>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
-            Metrik konversi dihitung dari seluruh riwayat status sejak awal,
-            bukan hanya status terakhir.
+            Rasio dihitung dari riwayat tahapan sejak awal, bukan status
+            terakhir saja.
           </p>
         </div>
-        <Link
-          href="/applications"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 py-2.5 text-sm transition"
-        >
-          Buka Pipeline
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/schedules"
+            className="inline-flex items-center justify-center gap-1.5 h-10 rounded-xl glass-panel hover:bg-white/95 dark:hover:bg-white/[0.08] font-medium px-4 text-xs sm:text-sm transition"
+          >
+            Jadwal
+          </Link>
+          <Link
+            href="/applications"
+            className="inline-flex items-center justify-center gap-2 h-10 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 text-xs sm:text-sm transition"
+          >
+            Semua Lamaran
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
 
       <Suspense
@@ -146,11 +154,11 @@ async function DashboardAnalyticsContent() {
         <div className="lg:col-span-2 rounded-2xl glass-panel p-5 sm:p-6">
           <div className="mb-5">
             <h2 className="font-semibold text-base tracking-tight">
-              Funnel Konversi Riwayat Status
+              Funnel Tahapan
             </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-              Lamaran yang pernah masuk interview lalu berakhir Rejected atau
-              Ghosted tetap dihitung pada tahapan Interview.
+              Lamaran yang pernah interview lalu ditolak tetap terhitung di
+              tahap Interview.
             </p>
           </div>
 
@@ -186,10 +194,10 @@ async function DashboardAnalyticsContent() {
         <div className="rounded-2xl glass-panel p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <h2 className="font-semibold text-base tracking-tight">
-              Arsip & Non-Aktif
+              Non-Aktif & Arsip
             </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-              Pemisahan antara penolakan resmi, tanpa kabar, dan daftar incaran.
+              Ditolak resmi, tanpa kabar, dan incaran yang belum dikirim.
             </p>
 
             <div className="mt-5 space-y-2.5">

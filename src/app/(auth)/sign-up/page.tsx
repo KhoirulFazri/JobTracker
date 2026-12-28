@@ -63,14 +63,13 @@ export default function SignUpPage() {
           </span>
         </div>
 
-        <h1 className="text-xl font-semibold tracking-tight">Buat akun baru</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Buat akun</h1>
         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-          Akses gratis untuk mengelola seluruh lamaran, jadwal interview, dan
-          dokumen CV tanpa batas.
+          Gratis penuh untuk mencatat lamaran, jadwal, dan versi CV.
         </p>
 
         {error ? (
-          <div className="mt-4 p-3 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs space-y-1.5">
+          <div className="mt-4 p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs space-y-1.5">
             <p className="font-medium">{error}</p>
             {error.includes(".env.local") || error.includes("db:push") ? (
               <Link

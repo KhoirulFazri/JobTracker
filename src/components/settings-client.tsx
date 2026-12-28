@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { BellRing, Check, Send, Loader2, Ghost } from "lucide-react";
+import { BellRing, Send, Loader2, Ghost } from "lucide-react";
 import {
   updatePreferencesAction,
   sendTestEmailAction,
@@ -62,8 +62,8 @@ export function SettingsClient({
           <div
             className={`p-3.5 rounded-xl text-xs font-medium border ${
               feedback.type === "ok"
-                ? "glass-panel border-black/25 dark:border-white/25"
-                : "border-black/40 dark:border-white/40 bg-black/[0.06] dark:bg-white/[0.08]"
+                ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-800 dark:text-emerald-300"
+                : "bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-300"
             }`}
           >
             {feedback.text}
@@ -257,18 +257,18 @@ export function SettingsClient({
         </div>
       </div>
 
-      {/* Workspace Summary Card */}
+      {/* Account Summary Card */}
       <div className="rounded-2xl glass-panel p-5 sm:p-6 h-fit space-y-4">
         <div>
           <span className="text-xs text-neutral-500 font-medium">
-            Status Workspace
+            Ringkasan Akun
           </span>
-          <div className="flex items-center gap-2 mt-1">
-            <span className="h-2 w-2 rounded-full bg-black dark:bg-white" />
-            <h2 className="text-lg font-semibold tracking-tight">
-              Akses Penuh Gratis
-            </h2>
-          </div>
+          <h2 className="text-base font-semibold tracking-tight mt-0.5 truncate">
+            {userProfile.name}
+          </h2>
+          <p className="text-xs text-neutral-500 truncate">
+            {userProfile.email}
+          </p>
         </div>
 
         <div className="p-3.5 rounded-xl glass-subtle space-y-2.5 text-xs tabular-nums">
@@ -277,30 +277,31 @@ export function SettingsClient({
             <span className="font-semibold">{usage.activeApplications}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-neutral-500">Total Semua Lamaran</span>
+            <span className="text-neutral-500">Total Lamaran</span>
             <span className="font-semibold">{usage.totalApplications}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-neutral-500">Dokumen Tersimpan</span>
+            <span className="text-neutral-500">Dokumen CV</span>
             <span className="font-semibold">{usage.documentsCount}</span>
           </div>
-          <p className="text-[11px] text-neutral-500 pt-2 border-t border-black/10 dark:border-white/10 leading-relaxed">
-            Lamaran aktif mencakup seluruh tahapan selain{" "}
-            <strong>Wishlist</strong>, <strong>Rejected</strong>, dan{" "}
-            <strong>Ghosted</strong>.
-          </p>
+          <div className="flex justify-between pt-2 border-t border-black/10 dark:border-white/10">
+            <span className="text-neutral-500">Email Resend</span>
+            <span
+              className={`font-medium ${
+                resendConfigured
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : "text-neutral-500"
+              }`}
+            >
+              {resendConfigured ? "Terhubung" : "Belum diatur"}
+            </span>
+          </div>
         </div>
 
-        <ul className="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
-          <li className="flex items-center gap-2">
-            <Check className="h-3.5 w-3.5 text-black dark:text-white shrink-0" />
-            Tanpa batasan jumlah lamaran dan dokumen
-          </li>
-          <li className="flex items-center gap-2">
-            <Check className="h-3.5 w-3.5 text-black dark:text-white shrink-0" />
-            Analitik rasio interview berbasis riwayat penuh
-          </li>
-        </ul>
+        <p className="text-[11px] text-neutral-500 leading-relaxed">
+          Lamaran aktif menghitung semua status selain <strong>Wishlist</strong>
+          , <strong>Rejected</strong>, dan <strong>Ghosted</strong>.
+        </p>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { and, asc, desc, eq } from "drizzle-orm";
 import { requireUser } from "@/lib/auth";
 import { getDb } from "@/db";
@@ -31,7 +31,7 @@ export default function ApplicationDetailPage({
         className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-black dark:hover:text-white transition"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Kembali ke Pipeline
+        Kembali ke Daftar Lamaran
       </Link>
 
       <Suspense
@@ -97,16 +97,30 @@ async function ApplicationDetailLoader({
           </h1>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
             {app.companyName}
+            {app.source ? ` · ${app.source}` : ""}
           </p>
         </div>
-        <span
-          className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border ${STATUS_BADGE_CLASSES[app.status]}`}
-        >
+        <div className="flex items-center gap-2">
+          {app.jobUrl ? (
+            <a
+              href={app.jobUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full glass-subtle text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
+            >
+              Lowongan
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          ) : null}
           <span
-            className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT_CLASSES[app.status]}`}
-          />
-          {STATUS_LABELS[app.status]}
-        </span>
+            className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border ${STATUS_BADGE_CLASSES[app.status]}`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT_CLASSES[app.status]}`}
+            />
+            {STATUS_LABELS[app.status]}
+          </span>
+        </div>
       </div>
 
       <ApplicationDetailClient

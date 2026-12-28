@@ -77,7 +77,7 @@ export function DocumentsManager({
         ) : null}
 
         {error ? (
-          <div className="mt-4 p-3 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs font-medium">
+          <div className="mt-4 p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs font-medium">
             {error}
           </div>
         ) : null}
@@ -201,7 +201,7 @@ export function DocumentsManager({
                       await deleteDocumentAction(doc.id);
                     });
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-medium px-3 py-2 rounded-xl text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition"
+                  className="inline-flex items-center gap-1 text-xs font-medium px-3 py-2 rounded-xl text-neutral-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Hapus

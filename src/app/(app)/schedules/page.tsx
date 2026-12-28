@@ -9,12 +9,9 @@ export default function SchedulesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Agenda Interview & Tes
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Jadwal</h1>
         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
-          Satu lamaran dapat memiliki banyak jadwal tahapan lengkap dengan
-          pengingat email otomatis.
+          Agenda HR, tes teknis, dan interview user dengan pengingat email.
         </p>
       </div>
 

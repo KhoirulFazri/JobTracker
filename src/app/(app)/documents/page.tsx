@@ -9,12 +9,10 @@ export default function DocumentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Document Vault
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Dokumen</h1>
         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
-          Simpan berbagai versi CV, Cover Letter, dan portofolio di cloud
-          storage lalu tautkan ke lamaran spesifik.
+          Simpan versi CV, cover letter, dan portofolio untuk ditautkan ke
+          lamaran.
         </p>
       </div>
 

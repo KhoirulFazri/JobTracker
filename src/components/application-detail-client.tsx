@@ -159,8 +159,8 @@ export function ApplicationDetailClient({
           <div
             className={`p-3.5 rounded-xl text-xs font-medium border ${
               message.type === "ok"
-                ? "glass-panel border-black/25 dark:border-white/25"
-                : "border-black/40 dark:border-white/40 bg-black/[0.06] dark:bg-white/[0.08]"
+                ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-800 dark:text-emerald-300"
+                : "bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-300"
             }`}
           >
             {message.text}
@@ -181,10 +181,10 @@ export function ApplicationDetailClient({
             <button
               type="button"
               onClick={handleDeleteApplication}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] px-2.5 py-1.5 rounded-lg transition"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 px-2.5 py-1.5 rounded-lg transition"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              Hapus Lamaran
+              Hapus
             </button>
           </div>
 
@@ -714,11 +714,10 @@ export function ApplicationDetailClient({
         <div className="rounded-2xl glass-panel p-5 sm:p-6">
           <h2 className="font-semibold text-base tracking-tight flex items-center gap-2 mb-1">
             <History className="h-4 w-4 text-neutral-500" />
-            Riwayat Status Sejak Awal
+            Riwayat Status
           </h2>
           <p className="text-xs text-neutral-500 mb-5">
-            Digunakan untuk menghitung rasio interview secara akurat walau
-            status akhir berubah.
+            Setiap perubahan tahapan tersimpan untuk hitung rasio interview.
           </p>
 
           <ol className="relative border-l border-black/15 dark:border-white/15 ml-2.5 space-y-5">

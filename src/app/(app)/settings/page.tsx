@@ -12,8 +12,7 @@ export default function SettingsPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Pengaturan</h1>
         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
-          Kelola profil, pengingat email interview, dan parameter deteksi
-          Ghosted kamu.
+          Profil akun, jadwal pengingat email, dan batas hari saran Ghosted.
         </p>
       </div>
 

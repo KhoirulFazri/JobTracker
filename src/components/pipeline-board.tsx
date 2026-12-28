@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import {
   Plus,
@@ -15,6 +15,7 @@ import {
   Loader2,
   ChevronDown,
   Check,
+  ArrowUpDown,
 } from "lucide-react";
 import {
   APPLICATION_STATUSES,
@@ -39,6 +40,7 @@ export interface PipelineCardItem {
   status: ApplicationStatus;
   workMode: WorkMode;
   location: string | null;
+  source: string | null;
   jobUrl: string | null;
   salaryMin: number | null;
   salaryMax: number | null;
@@ -46,6 +48,7 @@ export interface PipelineCardItem {
   documentLabel: string | null;
   nextScheduleTitle: string | null;
   nextScheduleAt: string | null;
+  appliedAt: string | null;
   lastActivityAt: string;
 }
 
@@ -53,6 +56,17 @@ export interface DocumentOption {
   id: string;
   label: string;
   category: string;
+}
+
+type SortKey = "activity" | "applied" | "company";
+
+const LIST_PAGE_SIZE = 24;
+
+function formatShortDate(iso: string) {
+  return new Date(iso).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+  });
 }
 
 export function PipelineBoard({
@@ -63,10 +77,12 @@ export function PipelineBoard({
   documents: DocumentOption[];
 }) {
   const [query, setQuery] = useState("");
-  const [mobileFilter, setMobileFilter] = useState<
+  const [statusFilter, setStatusFilter] = useState<
     ApplicationStatus | "all" | "active"
   >("all");
-  const [desktopView, setDesktopView] = useState<"kanban" | "list">("kanban");
+  const [sortBy, setSortBy] = useState<SortKey>("activity");
+  const [visibleCount, setVisibleCount] = useState(LIST_PAGE_SIZE);
+  const [desktopView, setDesktopView] = useState<"kanban" | "list">("list");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverStatus, setDragOverStatus] =
@@ -75,24 +91,49 @@ export function PipelineBoard({
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const filteredItems = initialItems.filter((item) => {
+  const searchedItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (
-      q &&
-      !item.companyName.toLowerCase().includes(q) &&
-      !item.position.toLowerCase().includes(q) &&
-      !(item.location ?? "").toLowerCase().includes(q)
-    ) {
-      return false;
+    const matched = q
+      ? initialItems.filter(
+          (item) =>
+            item.companyName.toLowerCase().includes(q) ||
+            item.position.toLowerCase().includes(q) ||
+            (item.location ?? "").toLowerCase().includes(q) ||
+            (item.source ?? "").toLowerCase().includes(q)
+        )
+      : initialItems;
+
+    return [...matched].sort((a, b) => {
+      if (sortBy === "company") {
+        return a.companyName.localeCompare(b.companyName, "id");
+      }
+      if (sortBy === "applied") {
+        const ta = new Date(a.appliedAt ?? a.lastActivityAt).getTime();
+        const tb = new Date(b.appliedAt ?? b.lastActivityAt).getTime();
+        return tb - ta;
+      }
+      return (
+        new Date(b.lastActivityAt).getTime() -
+        new Date(a.lastActivityAt).getTime()
+      );
+    });
+  }, [initialItems, query, sortBy]);
+
+  const filteredItems = useMemo(() => {
+    if (statusFilter === "active") {
+      return searchedItems.filter((i) => isActiveApplicationStatus(i.status));
     }
-    if (mobileFilter === "active") {
-      return isActiveApplicationStatus(item.status);
+    if (statusFilter !== "all") {
+      return searchedItems.filter((i) => i.status === statusFilter);
     }
-    if (mobileFilter !== "all") {
-      return item.status === mobileFilter;
-    }
-    return true;
-  });
+    return searchedItems;
+  }, [searchedItems, statusFilter]);
+
+  const displayedListItems = filteredItems.slice(0, visibleCount);
+  const remainingCount = Math.max(
+    0,
+    filteredItems.length - displayedListItems.length
+  );
 
   function handleStatusChange(
     applicationId: string,
@@ -111,38 +152,61 @@ export function PipelineBoard({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="relative flex-1 max-w-md">
           <Search className="h-4 w-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari perusahaan, posisi, atau lokasi..."
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(LIST_PAGE_SIZE);
+            }}
+            placeholder="Cari perusahaan, posisi, atau sumber..."
             className="glass-input pl-10 pr-4"
           />
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <div className="hidden lg:inline-flex rounded-xl glass-panel p-1">
-            <button
-              type="button"
-              onClick={() => setDesktopView("kanban")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                desktopView === "kanban"
-                  ? "bg-black text-white dark:bg-white dark:text-black"
-                  : "text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
-              }`}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative">
+            <ArrowUpDown className="h-3.5 w-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <select
+              aria-label="Urutkan lamaran"
+              value={sortBy}
+              onChange={(e) => {
+                setSortBy(e.target.value as SortKey);
+                setVisibleCount(LIST_PAGE_SIZE);
+              }}
+              className="glass-input h-10 pl-8 pr-8 text-xs font-medium w-auto"
             >
-              <Kanban className="h-3.5 w-3.5" />
-              Kanban
-            </button>
+              <option
+                value="activity"
+                className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+              >
+                Terbaru diubah
+              </option>
+              <option
+                value="applied"
+                className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+              >
+                Tanggal lamar
+              </option>
+              <option
+                value="company"
+                className="bg-white text-black dark:bg-neutral-950 dark:text-white"
+              >
+                Perusahaan A-Z
+              </option>
+            </select>
+          </div>
+
+          <div className="hidden lg:inline-flex items-center h-10 rounded-xl glass-panel p-1">
             <button
               type="button"
               onClick={() => setDesktopView("list")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium transition ${
                 desktopView === "list"
                   ? "bg-black text-white dark:bg-white dark:text-black"
                   : "text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
@@ -151,12 +215,24 @@ export function PipelineBoard({
               <List className="h-3.5 w-3.5" />
               Daftar
             </button>
+            <button
+              type="button"
+              onClick={() => setDesktopView("kanban")}
+              className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium transition ${
+                desktopView === "kanban"
+                  ? "bg-black text-white dark:bg-white dark:text-black"
+                  : "text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
+              }`}
+            >
+              <Kanban className="h-3.5 w-3.5" />
+              Kanban
+            </button>
           </div>
 
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 py-2.5 text-sm transition"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 h-10 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 text-xs sm:text-sm transition"
           >
             <Plus className="h-4 w-4" />
             Tambah Lamaran
@@ -171,27 +247,36 @@ export function PipelineBoard({
         }`}
       >
         <FilterPill
-          active={mobileFilter === "all"}
-          onClick={() => setMobileFilter("all")}
+          active={statusFilter === "all"}
+          onClick={() => {
+            setStatusFilter("all");
+            setVisibleCount(LIST_PAGE_SIZE);
+          }}
           label={`Semua (${initialItems.length})`}
         />
         <FilterPill
-          active={mobileFilter === "active"}
-          onClick={() => setMobileFilter("active")}
+          active={statusFilter === "active"}
+          onClick={() => {
+            setStatusFilter("active");
+            setVisibleCount(LIST_PAGE_SIZE);
+          }}
           label={`Aktif (${initialItems.filter((i) => isActiveApplicationStatus(i.status)).length})`}
         />
         {APPLICATION_STATUSES.map((st) => (
           <FilterPill
             key={st}
-            active={mobileFilter === st}
-            onClick={() => setMobileFilter(st)}
+            active={statusFilter === st}
+            onClick={() => {
+              setStatusFilter(st);
+              setVisibleCount(LIST_PAGE_SIZE);
+            }}
             label={`${STATUS_LABELS[st]} (${initialItems.filter((i) => i.status === st).length})`}
           />
         ))}
       </div>
 
       {errorBanner ? (
-        <div className="p-3.5 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs flex items-center justify-between gap-2">
+        <div className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs flex items-center justify-between gap-2">
           <span className="font-medium">{errorBanner}</span>
           <button type="button" onClick={() => setErrorBanner(null)}>
             <X className="h-4 w-4" />
@@ -199,23 +284,13 @@ export function PipelineBoard({
         </div>
       ) : null}
 
-      {/* Desktop Kanban Board */}
+      {/* Desktop Kanban Board (each column scrolls independently) */}
       {desktopView === "kanban" ? (
-        <div className="hidden lg:flex lg:gap-3.5 items-start overflow-x-auto pb-4">
+        <div className="hidden lg:flex lg:gap-3 items-start overflow-x-auto pb-3">
           {APPLICATION_STATUSES.map((status) => {
-            const colItems = initialItems.filter((item) => {
-              const q = query.trim().toLowerCase();
-              if (
-                q &&
-                !item.companyName.toLowerCase().includes(q) &&
-                !item.position.toLowerCase().includes(q) &&
-                !(item.location ?? "").toLowerCase().includes(q)
-              ) {
-                return false;
-              }
-              return item.status === status;
-            });
-
+            const colItems = searchedItems.filter(
+              (item) => item.status === status
+            );
             const isDropTarget = dragOverStatus === status;
 
             return (
@@ -234,13 +309,13 @@ export function PipelineBoard({
                     setDraggedId(null);
                   }
                 }}
-                className={`min-w-[235px] flex-1 rounded-2xl p-2.5 min-h-[440px] transition ${
+                className={`w-[252px] shrink-0 rounded-2xl p-2.5 flex flex-col max-h-[calc(100vh-240px)] transition ${
                   isDropTarget
                     ? "glass-panel ring-1 ring-black/40 dark:ring-white/40"
                     : "glass-subtle"
                 }`}
               >
-                <div className="flex items-center justify-between px-2 py-1.5 mb-2">
+                <div className="flex items-center justify-between px-2 py-1.5 mb-2 shrink-0">
                   <div className="flex items-center gap-2">
                     <span
                       className={`h-2 w-2 rounded-full ${STATUS_DOT_CLASSES[status]}`}
@@ -249,79 +324,96 @@ export function PipelineBoard({
                       {STATUS_LABELS[status]}
                     </span>
                   </div>
-                  <span className="text-[11px] font-medium text-neutral-600 dark:text-neutral-300 border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.05] px-2 py-0.5 rounded-full tabular-nums">
+                  <span className="text-[11px] font-medium text-neutral-600 dark:text-neutral-300 border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/[0.06] px-2 py-0.5 rounded-full tabular-nums">
                     {colItems.length}
                   </span>
                 </div>
 
-                <div className="space-y-2.5">
-                  {colItems.map((item) => (
-                    <div
-                      key={item.id}
-                      draggable
-                      onDragStart={() => setDraggedId(item.id)}
-                      onDragEnd={() => {
-                        setDraggedId(null);
-                        setDragOverStatus(null);
-                      }}
-                      className="rounded-xl glass-panel p-3.5 cursor-grab active:cursor-grabbing hover:bg-white/90 dark:hover:bg-white/[0.08] transition"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <Link
-                          href={`/applications/${item.id}`}
-                          className="font-semibold text-sm leading-snug hover:underline line-clamp-2"
-                        >
-                          {item.position}
-                        </Link>
-                        {item.jobUrl ? (
-                          <a
-                            href={item.jobUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-neutral-400 hover:text-black dark:hover:text-white shrink-0 transition"
-                            title="Buka link lowongan"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        ) : null}
-                      </div>
-
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 truncate">
-                        {item.companyName}
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-neutral-600 dark:text-neutral-400">
-                        <span className="px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08]">
-                          {WORK_MODE_LABELS[item.workMode]}
-                        </span>
-                        {item.documentLabel ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-black/10 dark:border-white/15 truncate max-w-full">
-                            <FileText className="h-2.5 w-2.5 shrink-0" />
-                            <span className="truncate">
-                              {item.documentLabel}
-                            </span>
-                          </span>
-                        ) : null}
-                      </div>
-
-                      {item.nextScheduleAt ? (
-                        <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 flex items-center gap-1.5 text-[11px] text-neutral-700 dark:text-neutral-300 font-medium tabular-nums">
-                          <CalendarClock className="h-3 w-3 shrink-0 text-neutral-500" />
-                          <span className="truncate">
-                            {new Date(item.nextScheduleAt).toLocaleDateString(
-                              "id-ID",
-                              {
-                                day: "numeric",
-                                month: "short",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              }
-                            )}
-                          </span>
-                        </div>
-                      ) : null}
+                <div className="space-y-2 overflow-y-auto pr-0.5 min-h-[120px]">
+                  {colItems.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-black/10 dark:border-white/10 py-8 px-3 text-center text-[11px] text-neutral-400">
+                      Kosong
                     </div>
-                  ))}
+                  ) : (
+                    colItems.map((item) => (
+                      <div
+                        key={item.id}
+                        draggable
+                        onDragStart={() => setDraggedId(item.id)}
+                        onDragEnd={() => {
+                          setDraggedId(null);
+                          setDragOverStatus(null);
+                        }}
+                        className="rounded-xl glass-panel p-3.5 cursor-grab active:cursor-grabbing hover:border-black/20 dark:hover:border-white/25 transition"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <Link
+                            href={`/applications/${item.id}`}
+                            className="font-semibold text-sm leading-snug hover:underline line-clamp-2"
+                          >
+                            {item.position}
+                          </Link>
+                          {item.jobUrl ? (
+                            <a
+                              href={item.jobUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-neutral-400 hover:text-black dark:hover:text-white shrink-0 transition"
+                              title="Buka link lowongan"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          ) : null}
+                        </div>
+
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 truncate">
+                          {item.companyName}
+                        </p>
+
+                        <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] text-neutral-600 dark:text-neutral-400">
+                          {item.source ? (
+                            <span className="px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] font-medium text-neutral-700 dark:text-neutral-300">
+                              {item.source}
+                            </span>
+                          ) : (
+                            <span className="px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08]">
+                              {WORK_MODE_LABELS[item.workMode]}
+                            </span>
+                          )}
+                          {item.appliedAt ? (
+                            <span className="px-2 py-0.5 rounded-md border border-black/10 dark:border-white/10 tabular-nums">
+                              {formatShortDate(item.appliedAt)}
+                            </span>
+                          ) : null}
+                          {item.documentLabel ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-black/10 dark:border-white/15 truncate max-w-full">
+                              <FileText className="h-2.5 w-2.5 shrink-0" />
+                              <span className="truncate">
+                                {item.documentLabel}
+                              </span>
+                            </span>
+                          ) : null}
+                        </div>
+
+                        {item.nextScheduleAt ? (
+                          <div className="mt-2.5 pt-2 border-t border-black/10 dark:border-white/10 flex items-center gap-1.5 text-[11px] text-neutral-700 dark:text-neutral-300 font-medium tabular-nums">
+                            <CalendarClock className="h-3 w-3 shrink-0 text-neutral-500" />
+                            <span className="truncate">
+                              {new Date(item.nextScheduleAt).toLocaleDateString(
+                                "id-ID",
+                                {
+                                  day: "numeric",
+                                  month: "short",
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                }
+                              )}
+                            </span>
+                          </div>
+                        ) : null}
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             );
@@ -331,113 +423,133 @@ export function PipelineBoard({
 
       {/* Mobile Cards & Desktop List View */}
       <div
-        className={`grid grid-cols-1 md:grid-cols-2 gap-3.5 ${
-          desktopView === "kanban" ? "lg:hidden" : ""
-        }`}
+        className={`space-y-4 ${desktopView === "kanban" ? "lg:hidden" : ""}`}
       >
-        {filteredItems.length === 0 ? (
-          <div className="col-span-full rounded-2xl border border-dashed border-black/20 dark:border-white/20 glass-subtle p-12 text-center">
-            <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-              Belum ada lamaran pada filter ini.
-            </p>
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-black dark:text-white hover:underline"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Tambah lamaran baru
-            </button>
-          </div>
-        ) : (
-          filteredItems.map((item) => (
-            <div
-              key={item.id}
-              className={`relative rounded-2xl glass-panel p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${
-                openDropdownId === item.id ? "z-30" : "z-0"
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <Link
-                      href={`/applications/${item.id}`}
-                      className="text-base font-semibold tracking-tight hover:underline block truncate"
-                    >
-                      {item.position}
-                    </Link>
-                    <p className="text-sm text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
-                      {item.companyName}
-                    </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {displayedListItems.length === 0 ? (
+            <div className="col-span-full rounded-2xl border border-dashed border-black/20 dark:border-white/20 glass-subtle p-12 text-center">
+              <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
+                Tidak ada lamaran yang cocok dengan filter ini.
+              </p>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-black dark:text-white hover:underline"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Tambah lamaran baru
+              </button>
+            </div>
+          ) : (
+            displayedListItems.map((item) => (
+              <div
+                key={item.id}
+                className={`relative rounded-2xl glass-panel p-4 sm:p-5 flex flex-col justify-between gap-3.5 hover:border-black/20 dark:hover:border-white/20 transition ${
+                  openDropdownId === item.id ? "z-30" : "z-0"
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/applications/${item.id}`}
+                        className="text-sm sm:text-[15px] font-semibold tracking-tight hover:underline block truncate"
+                      >
+                        {item.position}
+                      </Link>
+                      <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
+                        {item.companyName}
+                      </p>
+                    </div>
+
+                    <StatusDropdownPill
+                      status={item.status}
+                      disabled={isPending}
+                      isOpen={openDropdownId === item.id}
+                      onOpenChange={(open) =>
+                        setOpenDropdownId(open ? item.id : null)
+                      }
+                      onSelect={(nextStatus) => {
+                        setOpenDropdownId(null);
+                        if (nextStatus !== item.status) {
+                          handleStatusChange(item.id, nextStatus);
+                        }
+                      }}
+                    />
                   </div>
 
-                  <StatusDropdownPill
-                    status={item.status}
-                    disabled={isPending}
-                    isOpen={openDropdownId === item.id}
-                    onOpenChange={(open) =>
-                      setOpenDropdownId(open ? item.id : null)
-                    }
-                    onSelect={(nextStatus) => {
-                      setOpenDropdownId(null);
-                      if (nextStatus !== item.status) {
-                        handleStatusChange(item.id, nextStatus);
-                      }
-                    }}
-                  />
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+                    {item.source ? (
+                      <span className="px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] text-neutral-800 dark:text-neutral-200 font-medium">
+                        {item.source}
+                      </span>
+                    ) : null}
+                    <span className="px-2 py-0.5 rounded-md border border-black/10 dark:border-white/10 text-neutral-600 dark:text-neutral-400">
+                      {WORK_MODE_LABELS[item.workMode]}
+                    </span>
+                    {item.location ? (
+                      <span className="inline-flex items-center gap-1 px-1">
+                        <MapPin className="h-3 w-3" />
+                        {item.location}
+                      </span>
+                    ) : null}
+                    {item.documentLabel ? (
+                      <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-neutral-200 font-medium">
+                        <FileText className="h-3 w-3" />
+                        {item.documentLabel}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-                  <span className="px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] text-neutral-700 dark:text-neutral-300">
-                    {WORK_MODE_LABELS[item.workMode]}
-                  </span>
-                  {item.location ? (
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {item.location}
+                <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2 text-xs">
+                  {item.nextScheduleAt ? (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200 tabular-nums truncate">
+                      <CalendarClock className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                      <span className="truncate">
+                        {item.nextScheduleTitle} ·{" "}
+                        {new Date(item.nextScheduleAt).toLocaleDateString(
+                          "id-ID",
+                          {
+                            day: "numeric",
+                            month: "short",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          }
+                        )}
+                      </span>
                     </span>
-                  ) : null}
-                  {item.documentLabel ? (
-                    <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-neutral-200 font-medium">
-                      <FileText className="h-3.5 w-3.5" />
-                      {item.documentLabel}
+                  ) : (
+                    <span className="text-neutral-500 tabular-nums">
+                      {item.appliedAt
+                        ? `Dilamar ${formatShortDate(item.appliedAt)}`
+                        : `Diubah ${formatShortDate(item.lastActivityAt)}`}
                     </span>
-                  ) : null}
+                  )}
+
+                  <Link
+                    href={`/applications/${item.id}`}
+                    className="font-medium text-black dark:text-white hover:underline shrink-0"
+                  >
+                    Detail &rarr;
+                  </Link>
                 </div>
               </div>
+            ))
+          )}
+        </div>
 
-              <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs">
-                {item.nextScheduleAt ? (
-                  <span className="inline-flex items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200 tabular-nums">
-                    <CalendarClock className="h-3.5 w-3.5 text-neutral-500" />
-                    {item.nextScheduleTitle} ·{" "}
-                    {new Date(item.nextScheduleAt).toLocaleDateString("id-ID", {
-                      day: "numeric",
-                      month: "short",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </span>
-                ) : (
-                  <span className="text-neutral-500 tabular-nums">
-                    Diperbarui{" "}
-                    {new Date(item.lastActivityAt).toLocaleDateString("id-ID", {
-                      day: "numeric",
-                      month: "short",
-                    })}
-                  </span>
-                )}
-
-                <Link
-                  href={`/applications/${item.id}`}
-                  className="font-medium text-black dark:text-white hover:underline"
-                >
-                  Detail &rarr;
-                </Link>
-              </div>
-            </div>
-          ))
-        )}
+        {remainingCount > 0 ? (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((n) => n + LIST_PAGE_SIZE)}
+              className="h-9 px-5 rounded-xl glass-panel hover:bg-white/95 dark:hover:bg-white/[0.08] text-xs font-medium text-neutral-700 dark:text-neutral-200 transition tabular-nums"
+            >
+              Tampilkan lebih banyak (sisa {remainingCount})
+            </button>
+          </div>
+        ) : null}
       </div>
 
       {/* Add Application Modal */}
@@ -605,14 +717,13 @@ function AddApplicationModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="w-full sm:max-w-lg max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl glass-modal overflow-hidden">
-        {/* Sticky Modal Header */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-black/10 dark:border-white/10 shrink-0">
           <div>
             <h2 className="text-base font-semibold tracking-tight">
-              Tambah Lamaran Baru
+              Tambah Lamaran
             </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-              Simpan posisi yang dilamar ke pipeline kamu.
+              Catat posisi baru ke daftar lamaran kamu.
             </p>
           </div>
           <button
@@ -625,7 +736,6 @@ function AddApplicationModal({
           </button>
         </div>
 
-        {/* Scrollable Form Body */}
         <form
           id="add-application-form"
           action={handleSubmit}
@@ -656,7 +766,7 @@ function AddApplicationModal({
               <input
                 name="position"
                 required
-                placeholder="Software Engineer"
+                placeholder="Data Analyst"
                 className={inputClass}
               />
             </div>
@@ -714,7 +824,7 @@ function AddApplicationModal({
               </label>
               <input
                 name="source"
-                placeholder="LinkedIn, Glints, Referral..."
+                placeholder="LinkedIn, Jobstreet, Glints..."
                 className={inputClass}
               />
             </div>
@@ -727,7 +837,7 @@ function AddApplicationModal({
             <input
               name="jobUrl"
               type="url"
-              placeholder="https://linkedin.com/jobs/view/..."
+              placeholder="https://..."
               className={inputClass}
             />
           </div>
@@ -740,7 +850,7 @@ function AddApplicationModal({
               <input
                 name="salaryMin"
                 type="number"
-                placeholder="12000000"
+                placeholder="8000000"
                 className={inputClass}
               />
             </div>
@@ -751,7 +861,7 @@ function AddApplicationModal({
               <input
                 name="salaryMax"
                 type="number"
-                placeholder="18000000"
+                placeholder="12000000"
                 className={inputClass}
               />
             </div>
@@ -759,7 +869,7 @@ function AddApplicationModal({
 
           <div>
             <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
-              Versi CV / Dokumen yang Dikirim
+              Versi CV / Dokumen
             </label>
             <select name="documentId" defaultValue="" className={inputClass}>
               <option value="" className={optionClass}>
@@ -780,13 +890,12 @@ function AddApplicationModal({
             <textarea
               name="notes"
               rows={3}
-              placeholder="Tech stack, catatan posisi, atau nama perekrut..."
+              placeholder="Tipe posisi, kisaran benefit, atau catatan penting..."
               className={inputClass}
             />
           </div>
         </form>
 
-        {/* Sticky Modal Footer */}
         <div className="px-5 sm:px-6 py-3.5 border-t border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] flex items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"

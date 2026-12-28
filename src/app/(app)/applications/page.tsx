@@ -12,14 +12,12 @@ import {
 
 export default function ApplicationsPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Pipeline Lamaran
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Lamaran</h1>
         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
-          Geser kartu di Kanban laptop atau perbarui status sekali sentuh di
-          ponsel. Seluruh riwayat perubahan status tersimpan otomatis.
+          Cari, saring, dan perbarui status lamaran. Riwayat perubahan otomatis
+          tercatat.
         </p>
       </div>
 
@@ -85,6 +83,7 @@ async function ApplicationsPipelineContent() {
       status: app.status,
       workMode: app.workMode,
       location: app.location,
+      source: app.source,
       jobUrl: app.jobUrl,
       salaryMin: app.salaryMin,
       salaryMax: app.salaryMax,
@@ -94,6 +93,7 @@ async function ApplicationsPipelineContent() {
         : null,
       nextScheduleTitle: nextSched?.title ?? null,
       nextScheduleAt: nextSched ? nextSched.scheduledAt.toISOString() : null,
+      appliedAt: app.appliedAt ? app.appliedAt.toISOString() : null,
       lastActivityAt: app.lastActivityAt.toISOString(),
     };
   });
