@@ -36,6 +36,7 @@ function createAuth() {
         verification: schema.verification,
       },
     }),
+    trustedOrigins: ["https://*.vercel.app", "http://localhost:3000"],
     emailAndPassword: {
       enabled: true,
     },
