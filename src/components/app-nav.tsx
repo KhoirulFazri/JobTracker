@@ -79,8 +79,8 @@ function MobileBottomNavInner() {
 
 function MobileBottomNavList({ pathname }: { pathname: string }) {
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-black/10 dark:border-white/10">
-      <div className="grid grid-cols-5 h-16 px-1">
+    <nav className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl glass-modal">
+      <div className="grid grid-cols-5 h-15 px-1">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active =
@@ -89,7 +89,7 @@ function MobileBottomNavList({ pathname }: { pathname: string }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-1 text-[11px] transition ${
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] transition ${
                 active
                   ? "text-black dark:text-white font-semibold"
                   : "text-neutral-500 dark:text-neutral-400 font-normal"
@@ -97,7 +97,9 @@ function MobileBottomNavList({ pathname }: { pathname: string }) {
             >
               <div
                 className={`px-3 py-1 rounded-full transition ${
-                  active ? "bg-black/[0.08] dark:bg-white/[0.12]" : ""
+                  active
+                    ? "bg-black text-white dark:bg-white dark:text-black"
+                    : ""
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -113,7 +115,7 @@ function MobileBottomNavList({ pathname }: { pathname: string }) {
 
 export function MobileTopHeader({ userSlot }: { userSlot: React.ReactNode }) {
   return (
-    <header className="md:hidden sticky top-0 z-30 h-14 px-4 glass-nav border-b border-black/10 dark:border-white/10 flex items-center justify-between">
+    <header className="md:hidden sticky top-0 z-30 h-14 px-4 glass-nav border-b border-white/75 dark:border-white/12 flex items-center justify-between">
       <Link href="/dashboard" className="flex items-center gap-2">
         <div className="h-7 w-7 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
           <Briefcase className="h-3.5 w-3.5" />

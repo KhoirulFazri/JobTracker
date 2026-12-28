@@ -344,7 +344,7 @@ export function PipelineBoard({
                           setDraggedId(null);
                           setDragOverStatus(null);
                         }}
-                        className="rounded-xl glass-panel p-3.5 cursor-grab active:cursor-grabbing hover:border-black/20 dark:hover:border-white/25 transition"
+                        className="rounded-xl glass-panel glass-interactive p-3.5 cursor-grab active:cursor-grabbing"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <Link
@@ -444,7 +444,7 @@ export function PipelineBoard({
             displayedListItems.map((item) => (
               <div
                 key={item.id}
-                className={`relative rounded-2xl glass-panel p-4 sm:p-5 flex flex-col justify-between gap-3.5 hover:border-black/20 dark:hover:border-white/20 transition ${
+                className={`relative rounded-2xl glass-panel glass-interactive p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${
                   openDropdownId === item.id ? "z-30" : "z-0"
                 }`}
               >

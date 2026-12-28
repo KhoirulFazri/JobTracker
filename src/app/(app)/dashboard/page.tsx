@@ -387,7 +387,7 @@ function KpiCard({
   subtext: string;
 }) {
   return (
-    <div className="rounded-2xl glass-panel p-5">
+    <div className="rounded-2xl glass-panel glass-interactive p-5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
           {label}

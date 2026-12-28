@@ -141,7 +141,7 @@ function FeatureItem({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl glass-panel p-5">
+    <div className="rounded-2xl glass-panel glass-interactive p-5">
       <div className="h-8 w-8 rounded-lg glass-subtle text-black dark:text-white flex items-center justify-center mb-3.5">
         {icon}
       </div>

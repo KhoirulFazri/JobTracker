@@ -22,19 +22,19 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
 
 export const STATUS_BADGE_CLASSES: Record<ApplicationStatus, string> = {
   wishlist:
-    "bg-black/[0.04] text-neutral-700 border-black/15 dark:bg-white/[0.06] dark:text-neutral-300 dark:border-white/15",
+    "bg-black/[0.05] text-neutral-700 border-black/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:bg-white/[0.08] dark:text-neutral-300 dark:border-white/18 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
   applied:
-    "bg-blue-500/10 text-blue-700 border-blue-500/25 dark:bg-blue-400/15 dark:text-blue-300 dark:border-blue-400/25",
+    "bg-blue-500/12 text-blue-800 border-blue-500/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-blue-400/16 dark:text-blue-200 dark:border-blue-400/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
   screening:
-    "bg-cyan-500/10 text-cyan-800 border-cyan-500/25 dark:bg-cyan-400/15 dark:text-cyan-300 dark:border-cyan-400/25",
+    "bg-cyan-500/12 text-cyan-900 border-cyan-500/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-cyan-400/16 dark:text-cyan-200 dark:border-cyan-400/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
   interview:
-    "bg-amber-500/12 text-amber-800 border-amber-500/30 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/30",
+    "bg-amber-500/14 text-amber-900 border-amber-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-amber-400/18 dark:text-amber-200 dark:border-amber-400/35 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
   offer:
-    "bg-emerald-500/12 text-emerald-800 border-emerald-500/30 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/30",
+    "bg-emerald-500/14 text-emerald-900 border-emerald-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-emerald-400/18 dark:text-emerald-200 dark:border-emerald-400/35 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
   rejected:
-    "bg-rose-500/12 text-rose-800 border-rose-500/30 dark:bg-rose-400/15 dark:text-rose-300 dark:border-rose-400/30",
+    "bg-rose-500/12 text-rose-900 border-rose-500/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-rose-400/16 dark:text-rose-200 dark:border-rose-400/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
   ghosted:
-    "bg-neutral-500/10 text-neutral-500 border-neutral-500/20 dark:bg-white/[0.05] dark:text-neutral-400 dark:border-white/12",
+    "bg-neutral-500/12 text-neutral-600 border-neutral-500/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-white/[0.06] dark:text-neutral-400 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]",
 };
 
 export const STATUS_DOT_CLASSES: Record<ApplicationStatus, string> = {

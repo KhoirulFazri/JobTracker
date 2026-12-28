@@ -22,8 +22,8 @@ export default function AuthenticatedAppLayout({
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 glass-nav border-r border-black/10 dark:border-white/10">
-        <div className="h-16 px-5 flex items-center justify-between border-b border-black/10 dark:border-white/10">
+      <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 glass-nav border-r border-white/80 dark:border-white/15">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-black/8 dark:border-white/10">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <div className="h-8 w-8 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
               <Briefcase className="h-4 w-4" />

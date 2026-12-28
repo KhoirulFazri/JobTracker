@@ -32,7 +32,14 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col glass-canvas text-black dark:text-white">
+      <body className="min-h-full flex flex-col glass-canvas text-black dark:text-white relative overflow-x-hidden">
+        <div aria-hidden="true" className="glass-backdrop">
+          <div className="glass-backdrop-grid" />
+          <div className="glass-orb glass-orb-1" />
+          <div className="glass-orb glass-orb-2" />
+          <div className="glass-orb glass-orb-3" />
+          <div className="glass-ring" />
+        </div>
         {children}
       </body>
     </html>
