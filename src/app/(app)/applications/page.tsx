@@ -2,11 +2,7 @@ import { Suspense } from "react";
 import { desc, eq, asc } from "drizzle-orm";
 import { requireUser } from "@/lib/auth";
 import { getDb } from "@/db";
-import {
-  applications,
-  applicationSchedules,
-  documents,
-} from "@/db/schema";
+import { applications, applicationSchedules, documents } from "@/db/schema";
 import { findGhostedSuggestions } from "@/lib/domain";
 import { GhostedSuggestionsBanner } from "@/components/ghosted-suggestions-banner";
 import {
@@ -18,16 +14,18 @@ export default function ApplicationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Pipeline Lamaran</h1>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
-          Geser kartu di Kanban laptop atau ubah status sekali sentuh di HP.
-          Semua riwayat perubahan status otomatis tersimpan.
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Pipeline Lamaran
+        </h1>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          Geser kartu di Kanban laptop atau perbarui status sekali sentuh di
+          ponsel. Seluruh riwayat perubahan status tersimpan otomatis.
         </p>
       </div>
 
       <Suspense
         fallback={
-          <div className="h-96 rounded-2xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-96 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
         }
       >
         <ApplicationsPipelineContent />
@@ -91,7 +89,9 @@ async function ApplicationsPipelineContent() {
       salaryMin: app.salaryMin,
       salaryMax: app.salaryMax,
       currency: app.currency,
-      documentLabel: app.documentId ? (docMap.get(app.documentId) ?? null) : null,
+      documentLabel: app.documentId
+        ? (docMap.get(app.documentId) ?? null)
+        : null,
       nextScheduleTitle: nextSched?.title ?? null,
       nextScheduleAt: nextSched ? nextSched.scheduledAt.toISOString() : null,
       lastActivityAt: app.lastActivityAt.toISOString(),

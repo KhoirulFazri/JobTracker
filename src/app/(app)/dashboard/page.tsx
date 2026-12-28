@@ -5,11 +5,8 @@ import {
   TrendingUp,
   CalendarClock,
   Award,
-  Ghost,
-  XCircle,
-  Bookmark,
   ArrowRight,
-  ExternalLink,
+  ArrowUpRight,
   History,
 } from "lucide-react";
 import { asc, desc, eq } from "drizzle-orm";
@@ -25,6 +22,7 @@ import {
   findGhostedSuggestions,
   SCHEDULE_STAGE_LABELS,
   STATUS_BADGE_CLASSES,
+  STATUS_DOT_CLASSES,
   STATUS_LABELS,
 } from "@/lib/domain";
 import { GhostedSuggestionsBanner } from "@/components/ghosted-suggestions-banner";
@@ -34,19 +32,17 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Dashboard & Analitik
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
-            Rasio interview dihitung dari seluruh riwayat status sejak awal,
+          <h1 className="text-2xl font-semibold tracking-tight">Ringkasan</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+            Metrik konversi dihitung dari seluruh riwayat status sejak awal,
             bukan hanya status terakhir.
           </p>
         </div>
         <Link
           href="/applications"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 text-sm shadow-xs transition"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 font-medium px-4 py-2.5 text-sm shadow-2xs transition"
         >
-          Kelola Pipeline
+          Buka Pipeline
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
@@ -54,15 +50,15 @@ export default function DashboardPage() {
       <Suspense
         fallback={
           <div className="space-y-4">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="h-28 rounded-2xl bg-slate-100 dark:bg-zinc-900 animate-pulse"
+                  className="h-28 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse"
                 />
               ))}
             </div>
-            <div className="h-64 rounded-2xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
+            <div className="h-64 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
           </div>
         }
       >
@@ -112,159 +108,141 @@ async function DashboardAnalyticsContent() {
 
   return (
     <div className="space-y-6">
-      {/* 30-day Ghosted Auto-Suggestions */}
       <GhostedSuggestionsBanner
         suggestions={suggestions}
         thresholdDays={currentUser.ghostedThresholdDays}
       />
 
-      {/* Primary KPI Grid */}
+      {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
-          icon={<Briefcase className="h-5 w-5 text-blue-600" />}
+          icon={<Briefcase className="h-4 w-4" />}
           label="Lamaran Aktif"
           value={String(analytics.activeApplications)}
           subtext="Selain Wishlist, Rejected, & Ghosted"
         />
         <KpiCard
-          icon={<TrendingUp className="h-5 w-5 text-amber-600" />}
-          label="Rasio Interview (Riwayat)"
+          icon={<TrendingUp className="h-4 w-4" />}
+          label="Rasio Interview"
           value={`${analytics.interviewRatePercent}%`}
           subtext={`${analytics.everInterviewedCount} dari ${analytics.submittedApplications} lamaran terkirim`}
         />
         <KpiCard
-          icon={<CalendarClock className="h-5 w-5 text-indigo-600" />}
-          label="Rasio Respons HR"
+          icon={<CalendarClock className="h-4 w-4" />}
+          label="Respons HR"
           value={`${analytics.responseRatePercent}%`}
-          subtext={`${analytics.everScreenedCount} pernah masuk tahap seleksi`}
+          subtext={`${analytics.everScreenedCount} mencapai tahap seleksi`}
         />
         <KpiCard
-          icon={<Award className="h-5 w-5 text-emerald-600" />}
+          icon={<Award className="h-4 w-4" />}
           label="Offer Diterima"
           value={String(analytics.everOfferedCount)}
           subtext={`Konversi offer ${analytics.offerRatePercent}%`}
         />
       </div>
 
-      {/* Funnel + Rejected vs Ghosted Separation */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6">
-          <h2 className="font-bold text-base">
-            Funnel Konversi Berbasis Riwayat Status
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5 mb-5">
-            Lamaran yang sudah pernah interview lalu berakhir Rejected atau
-            Ghosted tetap dihitung pada bar Interview.
-          </p>
+      {/* Funnel + Non-Active Separation */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="lg:col-span-2 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6">
+          <div className="mb-5">
+            <h2 className="font-semibold text-base tracking-tight">
+              Funnel Konversi Riwayat Status
+            </h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              Lamaran yang pernah masuk interview lalu berakhir Rejected atau
+              Ghosted tetap dihitung pada tahapan Interview.
+            </p>
+          </div>
 
           <div className="space-y-4">
             <FunnelBar
               label="Lamaran Terkirim"
               count={analytics.submittedApplications}
               base={analytics.submittedApplications}
-              colorClass="bg-blue-600"
+              barClass="bg-zinc-900 dark:bg-zinc-100"
             />
             <FunnelBar
               label="Mencapai Screening / Respons HR"
               count={analytics.everScreenedCount}
               base={analytics.submittedApplications}
-              colorClass="bg-indigo-600"
+              barClass="bg-zinc-700 dark:bg-zinc-300"
             />
             <FunnelBar
               label="Mencapai Interview / Technical Test"
               count={analytics.everInterviewedCount}
               base={analytics.submittedApplications}
-              colorClass="bg-amber-500"
+              barClass="bg-zinc-500 dark:bg-zinc-400"
             />
             <FunnelBar
               label="Mendapat Offer"
               count={analytics.everOfferedCount}
               base={analytics.submittedApplications}
-              colorClass="bg-emerald-500"
+              barClass="bg-emerald-600 dark:bg-emerald-400"
             />
           </div>
         </div>
 
-        {/* Rejected vs Ghosted vs Wishlist Breakdown */}
-        <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-4">
+        {/* Rejected vs Ghosted vs Wishlist */}
+        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <h2 className="font-bold text-base">Status Non-Aktif Terpisah</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Membedakan penolakan resmi vs tanpa kabar dalam statistik.
+            <h2 className="font-semibold text-base tracking-tight">
+              Arsip & Non-Aktif
+            </h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              Pemisahan antara penolakan resmi, tanpa kabar, dan daftar incaran.
             </p>
-          </div>
 
-          <div className="space-y-3">
-            <div className="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <XCircle className="h-5 w-5 text-rose-600" />
-                <div>
-                  <p className="text-sm font-bold text-rose-900 dark:text-rose-200">
-                    Rejected
-                  </p>
-                  <p className="text-[11px] text-rose-700/80 dark:text-rose-300/80">
-                    Ada konfirmasi penolakan resmi
-                  </p>
-                </div>
-              </div>
-              <span className="text-xl font-extrabold text-rose-700 dark:text-rose-300">
-                {analytics.rejectedCount}
-              </span>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-zinc-100/80 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Ghost className="h-5 w-5 text-zinc-600 dark:text-zinc-400" />
-                <div>
-                  <p className="text-sm font-bold">Ghosted</p>
-                  <p className="text-[11px] text-slate-500">
-                    Tanpa kabar ({analytics.ghostedRatePercent}% dari terkirim)
-                  </p>
-                </div>
-              </div>
-              <span className="text-xl font-extrabold">
-                {analytics.ghostedCount}
-              </span>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/50 border border-slate-200 dark:border-zinc-800 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Bookmark className="h-5 w-5 text-slate-500" />
-                <div>
-                  <p className="text-sm font-bold">Wishlist</p>
-                  <p className="text-[11px] text-slate-500">
-                    Target incaran, belum dikirim
-                  </p>
-                </div>
-              </div>
-              <span className="text-xl font-extrabold">
-                {analytics.wishlistCount}
-              </span>
+            <div className="mt-5 space-y-2.5">
+              <ArchiveRow
+                dotClass={STATUS_DOT_CLASSES.rejected}
+                title="Rejected"
+                subtitle="Ada konfirmasi penolakan resmi"
+                count={analytics.rejectedCount}
+              />
+              <ArchiveRow
+                dotClass={STATUS_DOT_CLASSES.ghosted}
+                title="Ghosted"
+                subtitle={`Tanpa kabar (${analytics.ghostedRatePercent}% dari terkirim)`}
+                count={analytics.ghostedCount}
+              />
+              <ArchiveRow
+                dotClass={STATUS_DOT_CLASSES.wishlist}
+                title="Wishlist"
+                subtitle="Target incaran, belum dikirim"
+                count={analytics.wishlistCount}
+              />
             </div>
           </div>
+
+          <p className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+            Total keseluruhan {analytics.totalApplications} lamaran tercatat di
+            workspace.
+          </p>
         </div>
       </div>
 
-      {/* Upcoming Interviews & Recent History */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6">
+      {/* Upcoming Interviews & Status History */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-base flex items-center gap-2">
-              <CalendarClock className="h-4 w-4 text-indigo-600" />
+            <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
+              <CalendarClock className="h-4 w-4 text-zinc-500" />
               Jadwal Mendatang
             </h2>
             <Link
               href="/schedules"
-              className="text-xs font-semibold text-blue-600 hover:underline"
+              className="text-xs font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 transition"
             >
-              Lihat Semua →
+              Semua jadwal &rarr;
             </Link>
           </div>
 
           {upcomingSchedules.length === 0 ? (
-            <p className="text-xs text-slate-500 py-6 text-center">
-              Belum ada jadwal interview atau technical test terdekat.
-            </p>
+            <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 py-8 px-4 text-center">
+              <p className="text-xs text-zinc-500">
+                Belum ada jadwal interview atau tes teknis terdekat.
+              </p>
+            </div>
           ) : (
             <div className="space-y-2.5">
               {upcomingSchedules.map((sched) => {
@@ -272,32 +250,32 @@ async function DashboardAnalyticsContent() {
                 return (
                   <div
                     key={sched.id}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-3"
+                    className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/40 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                      <span className="inline-block text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
                         {SCHEDULE_STAGE_LABELS[sched.stage]}
                       </span>
                       <Link
                         href={`/applications/${sched.applicationId}`}
-                        className="block text-sm font-semibold hover:text-blue-600 truncate mt-1"
+                        className="block text-sm font-medium hover:underline truncate mt-1"
                       >
                         {sched.title}
                       </Link>
-                      <p className="text-xs text-slate-500 truncate">
+                      <p className="text-xs text-zinc-500 truncate">
                         {app
-                          ? `${app.companyName} — ${app.position}`
+                          ? `${app.companyName} · ${app.position}`
                           : "Lamaran"}
                       </p>
                     </div>
-                    <div className="text-right shrink-0">
-                      <p className="text-xs font-bold">
+                    <div className="text-right shrink-0 tabular-nums">
+                      <p className="text-xs font-semibold">
                         {sched.scheduledAt.toLocaleDateString("id-ID", {
                           day: "numeric",
                           month: "short",
                         })}
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-zinc-500">
                         {sched.scheduledAt.toLocaleTimeString("id-ID", {
                           hour: "2-digit",
                           minute: "2-digit",
@@ -308,10 +286,10 @@ async function DashboardAnalyticsContent() {
                           href={sched.locationOrLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-blue-600 hover:underline mt-0.5"
+                          className="inline-flex items-center gap-0.5 text-[11px] font-medium text-zinc-900 dark:text-zinc-100 hover:underline mt-0.5"
                         >
-                          Join
-                          <ExternalLink className="h-2.5 w-2.5" />
+                          Buka
+                          <ArrowUpRight className="h-3 w-3" />
                         </a>
                       ) : null}
                     </div>
@@ -322,55 +300,57 @@ async function DashboardAnalyticsContent() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6">
+        <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-base flex items-center gap-2">
-              <History className="h-4 w-4 text-blue-600" />
-              Riwayat Perubahan Status Terbaru
+            <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
+              <History className="h-4 w-4 text-zinc-500" />
+              Aktivitas Status Terbaru
             </h2>
           </div>
 
           {recentTransitions.length === 0 ? (
-            <p className="text-xs text-slate-500 py-6 text-center">
-              Belum ada aktivitas lamaran.
-            </p>
+            <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 py-8 px-4 text-center">
+              <p className="text-xs text-zinc-500">
+                Belum ada riwayat perubahan status lamaran.
+              </p>
+            </div>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
               {recentTransitions.map((h) => {
                 const app = appMap.get(h.applicationId);
                 return (
                   <div
                     key={h.id}
-                    className="flex items-center justify-between gap-3 text-xs pb-2.5 border-b last:border-b-0 border-slate-100 dark:border-zinc-800"
+                    className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0 text-xs"
                   >
                     <div className="min-w-0">
                       <Link
                         href={`/applications/${h.applicationId}`}
-                        className="font-semibold text-sm hover:text-blue-600 truncate block"
+                        className="font-medium text-sm hover:underline truncate block"
                       >
                         {app
-                          ? `${app.companyName} — ${app.position}`
+                          ? `${app.companyName} · ${app.position}`
                           : "Lamaran"}
                       </Link>
                       <div className="flex items-center gap-1.5 mt-1">
                         {h.fromStatus ? (
                           <>
                             <span
-                              className={`text-[10px] px-1.5 py-0.5 rounded border ${STATUS_BADGE_CLASSES[h.fromStatus]}`}
+                              className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${STATUS_BADGE_CLASSES[h.fromStatus]}`}
                             >
                               {STATUS_LABELS[h.fromStatus]}
                             </span>
-                            <span className="text-slate-400">→</span>
+                            <span className="text-zinc-400">&rarr;</span>
                           </>
                         ) : null}
                         <span
-                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${STATUS_BADGE_CLASSES[h.toStatus]}`}
+                          className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${STATUS_BADGE_CLASSES[h.toStatus]}`}
                         >
                           {STATUS_LABELS[h.toStatus]}
                         </span>
                       </div>
                     </div>
-                    <time className="text-[11px] text-slate-400 shrink-0">
+                    <time className="text-[11px] text-zinc-400 shrink-0 tabular-nums">
                       {h.changedAt.toLocaleDateString("id-ID", {
                         day: "numeric",
                         month: "short",
@@ -399,17 +379,19 @@ function KpiCard({
   subtext: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs">
+    <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 shadow-2xs">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
+        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
           {label}
         </span>
-        <div className="h-9 w-9 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center">
+        <div className="h-8 w-8 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
           {icon}
         </div>
       </div>
-      <p className="text-2xl font-extrabold mt-2">{value}</p>
-      <p className="text-xs text-slate-500 mt-1">{subtext}</p>
+      <p className="text-2xl font-semibold tracking-tight tabular-nums mt-2.5">
+        {value}
+      </p>
+      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">{subtext}</p>
     </div>
   );
 }
@@ -418,28 +400,56 @@ function FunnelBar({
   label,
   count,
   base,
-  colorClass,
+  barClass,
 }: {
   label: string;
   count: number;
   base: number;
-  colorClass: string;
+  barClass: string;
 }) {
   const pct = base === 0 ? 0 : Math.round((count / base) * 1000) / 10;
   return (
     <div>
-      <div className="flex justify-between text-xs font-medium mb-1.5">
-        <span>{label}</span>
-        <span>
-          <strong>{count}</strong> ({pct}%)
+      <div className="flex justify-between text-xs mb-1.5">
+        <span className="font-medium text-zinc-700 dark:text-zinc-300">
+          {label}
+        </span>
+        <span className="tabular-nums text-zinc-500 dark:text-zinc-400">
+          <strong className="text-zinc-900 dark:text-zinc-100">{count}</strong>{" "}
+          ({pct}%)
         </span>
       </div>
-      <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+      <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all ${colorClass}`}
+          className={`h-full rounded-full transition-all ${barClass}`}
           style={{ width: `${Math.min(100, pct)}%` }}
         />
       </div>
+    </div>
+  );
+}
+
+function ArchiveRow({
+  dotClass,
+  title,
+  subtitle,
+  count,
+}: {
+  dotClass: string;
+  title: string;
+  subtitle: string;
+  count: number;
+}) {
+  return (
+    <div className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <span className={`h-2 w-2 rounded-full shrink-0 ${dotClass}`} />
+        <div className="min-w-0">
+          <p className="text-sm font-medium">{title}</p>
+          <p className="text-[11px] text-zinc-500 truncate">{subtitle}</p>
+        </div>
+      </div>
+      <span className="text-lg font-semibold tabular-nums">{count}</span>
     </div>
   );
 }

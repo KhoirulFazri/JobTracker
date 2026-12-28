@@ -19,57 +19,61 @@ export default function AuthenticatedAppLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-slate-50 dark:bg-zinc-950">
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-        <div className="h-16 px-5 flex items-center gap-2.5 border-b border-slate-200 dark:border-zinc-800">
-          <div className="h-8 w-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
-            <Briefcase className="h-4 w-4" />
-          </div>
-          <Link href="/dashboard" className="font-bold text-lg tracking-tight">
-            LacakKarir
+    <div className="min-h-screen flex flex-col md:flex-row bg-zinc-50 dark:bg-zinc-950">
+      {/* Desktop Left Sidebar */}
+      <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-zinc-200/70 dark:border-zinc-800/70">
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <div className="h-8 w-8 rounded-lg bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center">
+              <Briefcase className="h-4 w-4" />
+            </div>
+            <span className="font-semibold text-base tracking-tight">
+              LacakKarir
+            </span>
           </Link>
         </div>
 
         <SidebarNav />
 
-        <div className="p-3 border-t border-slate-200 dark:border-zinc-800 space-y-2">
+        <div className="p-3 border-t border-zinc-200/70 dark:border-zinc-800/70 space-y-1.5">
           <Suspense
             fallback={
-              <div className="h-16 rounded-xl bg-slate-100 dark:bg-zinc-800 animate-pulse" />
+              <div className="h-14 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 animate-pulse" />
             }
           >
-            <SidebarUserQuotaCard />
+            <SidebarUserCard />
           </Suspense>
           <SignOutButton />
         </div>
       </aside>
 
-      {/* Mobile Header */}
+      {/* Mobile Top Header */}
       <MobileTopHeader
         userSlot={
           <Suspense
             fallback={
-              <div className="h-6 w-16 rounded-full bg-slate-100 dark:bg-zinc-800 animate-pulse" />
+              <div className="h-6 w-20 rounded-full bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
             }
           >
-            <MobileQuotaPill />
+            <MobileActiveBadge />
           </Suspense>
         }
       />
 
-      {/* Main Content */}
-      <main className="flex-1 md:pl-64 pb-20 md:pb-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">{children}</div>
+      {/* Main Workspace */}
+      <main className="flex-1 md:pl-60 pb-24 md:pb-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          {children}
+        </div>
       </main>
 
-      {/* Mobile Bottom Tab Bar */}
+      {/* Mobile Bottom Navigation */}
       <MobileBottomNav />
     </div>
   );
 }
 
-async function getUserQuotaSnapshot() {
+async function getUserSnapshot() {
   const currentUser = await requireUser();
   const db = getDb();
   const rows = await db
@@ -84,37 +88,40 @@ async function getUserQuotaSnapshot() {
   return {
     name: currentUser.name,
     email: currentUser.email,
-    plan: currentUser.plan,
     activeCount,
   };
 }
 
-async function SidebarUserQuotaCard() {
-  const { name, email, activeCount } = await getUserQuotaSnapshot();
+async function SidebarUserCard() {
+  const { name, email, activeCount } = await getUserSnapshot();
+  const initial = (name.trim()[0] || "U").toUpperCase();
 
   return (
-    <div className="rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 p-3">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold truncate">{name}</p>
-        <span className="inline-flex items-center text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-          Gratis
-        </span>
+    <div className="rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-3 flex items-center gap-2.5">
+      <div className="h-8 w-8 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center text-xs font-semibold shrink-0">
+        {initial}
       </div>
-      <p className="text-[11px] text-slate-500 truncate">{email}</p>
-      <p className="mt-2 text-[11px] text-blue-600 dark:text-blue-400 font-medium">
-        {activeCount} lamaran aktif
-      </p>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold truncate">{name}</p>
+        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+          {email}
+        </p>
+        <p className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mt-0.5 tabular-nums">
+          {activeCount} lamaran aktif
+        </p>
+      </div>
     </div>
   );
 }
 
-async function MobileQuotaPill() {
-  const { activeCount } = await getUserQuotaSnapshot();
+async function MobileActiveBadge() {
+  const { activeCount } = await getUserSnapshot();
   return (
     <Link
       href="/settings"
-      className="text-xs font-semibold px-2.5 py-1 rounded-full border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900"
+      className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 tabular-nums"
     >
+      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
       {activeCount} aktif
     </Link>
   );

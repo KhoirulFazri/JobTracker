@@ -9,18 +9,18 @@ export default function SchedulesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight">
           Agenda Interview & Tes
         </h1>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
-          Satu lamaran dapat memiliki banyak jadwal (HR, Technical Test, User
-          Interview) lengkap dengan pengingat email otomatis.
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          Satu lamaran dapat memiliki banyak jadwal tahapan lengkap dengan
+          pengingat email otomatis.
         </p>
       </div>
 
       <Suspense
         fallback={
-          <div className="h-80 rounded-2xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-80 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
         }
       >
         <SchedulesContent />
@@ -60,7 +60,7 @@ async function SchedulesContent() {
       reminderHoursBefore={currentUser.reminderHoursBefore}
       applicationOptions={userApps.map((a) => ({
         id: a.id,
-        label: `${a.companyName} — ${a.position}`,
+        label: `${a.companyName} · ${a.position}`,
       }))}
       schedules={userSchedules
         .map((s) => {

@@ -13,21 +13,38 @@ export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 export const STATUS_LABELS: Record<ApplicationStatus, string> = {
   wishlist: "Wishlist",
   applied: "Applied",
-  screening: "Screening / HR",
-  interview: "Interview / Test",
+  screening: "Screening",
+  interview: "Interview",
   offer: "Offer",
   rejected: "Rejected",
   ghosted: "Ghosted",
 };
 
 export const STATUS_BADGE_CLASSES: Record<ApplicationStatus, string> = {
-  wishlist: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
-  applied: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
-  screening: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
-  interview: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
-  offer: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
-  rejected: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
-  ghosted: "bg-zinc-100 text-zinc-600 border-zinc-300 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-700",
+  wishlist:
+    "bg-zinc-100 text-zinc-700 border-zinc-200/90 dark:bg-zinc-800/80 dark:text-zinc-300 dark:border-zinc-700/80",
+  applied:
+    "bg-zinc-900/5 text-zinc-900 border-zinc-300/90 dark:bg-zinc-100/10 dark:text-zinc-100 dark:border-zinc-700",
+  screening:
+    "bg-sky-50/80 text-sky-900 border-sky-200/80 dark:bg-sky-950/35 dark:text-sky-300 dark:border-sky-900/60",
+  interview:
+    "bg-amber-50/80 text-amber-900 border-amber-200/80 dark:bg-amber-950/35 dark:text-amber-300 dark:border-amber-900/60",
+  offer:
+    "bg-emerald-50/80 text-emerald-900 border-emerald-200/80 dark:bg-emerald-950/35 dark:text-emerald-300 dark:border-emerald-900/60",
+  rejected:
+    "bg-rose-50/80 text-rose-900 border-rose-200/80 dark:bg-rose-950/35 dark:text-rose-300 dark:border-rose-900/60",
+  ghosted:
+    "bg-zinc-100/60 text-zinc-500 border-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800",
+};
+
+export const STATUS_DOT_CLASSES: Record<ApplicationStatus, string> = {
+  wishlist: "bg-zinc-400",
+  applied: "bg-zinc-800 dark:bg-zinc-200",
+  screening: "bg-sky-500",
+  interview: "bg-amber-500",
+  offer: "bg-emerald-500",
+  rejected: "bg-rose-500",
+  ghosted: "bg-zinc-400 dark:bg-zinc-600",
 };
 
 export const WORK_MODES = ["remote", "hybrid", "onsite"] as const;
@@ -36,7 +53,7 @@ export type WorkMode = (typeof WORK_MODES)[number];
 export const WORK_MODE_LABELS: Record<WorkMode, string> = {
   remote: "Remote",
   hybrid: "Hybrid",
-  onsite: "On-site",
+  onsite: "Onsite",
 };
 
 export const SCHEDULE_STAGES = [
@@ -54,12 +71,17 @@ export const SCHEDULE_STAGE_LABELS: Record<ScheduleStage, string> = {
   hr_screening: "HR Screening",
   technical_test: "Technical Test",
   user_interview: "User Interview",
-  final_interview: "Final / Direksi",
+  final_interview: "Final Interview",
   offering_call: "Offering Call",
-  follow_up: "Follow-up",
+  follow_up: "Follow Up",
 };
 
-export const DOCUMENT_CATEGORIES = ["cv", "cover_letter", "portfolio", "other"] as const;
+export const DOCUMENT_CATEGORIES = [
+  "cv",
+  "cover_letter",
+  "portfolio",
+  "other",
+] as const;
 export type DocumentCategory = (typeof DOCUMENT_CATEGORIES)[number];
 
 export const DOCUMENT_CATEGORY_LABELS: Record<DocumentCategory, string> = {
@@ -189,7 +211,9 @@ export function computePipelineAnalytics(
     }
 
     const visited = stagesByApp.get(app.id) ?? new Set([app.status]);
-    const wasSubmitted = Array.from(visited).some((s) => SUBMITTED_STAGES.has(s));
+    const wasSubmitted = Array.from(visited).some((s) =>
+      SUBMITTED_STAGES.has(s)
+    );
     if (!wasSubmitted) continue;
 
     submittedApplications += 1;

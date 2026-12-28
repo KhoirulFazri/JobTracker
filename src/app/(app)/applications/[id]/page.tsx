@@ -12,7 +12,11 @@ import {
   applicationStatusHistory,
   documents,
 } from "@/db/schema";
-import { STATUS_BADGE_CLASSES, STATUS_LABELS } from "@/lib/domain";
+import {
+  STATUS_BADGE_CLASSES,
+  STATUS_DOT_CLASSES,
+  STATUS_LABELS,
+} from "@/lib/domain";
 import { ApplicationDetailClient } from "@/components/application-detail-client";
 
 export default function ApplicationDetailPage({
@@ -24,15 +28,15 @@ export default function ApplicationDetailPage({
     <div className="space-y-5">
       <Link
         href="/applications"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-100 transition"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-3.5 w-3.5" />
         Kembali ke Pipeline
       </Link>
 
       <Suspense
         fallback={
-          <div className="h-96 rounded-2xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-96 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
         }
       >
         <ApplicationDetailLoader paramsPromise={params} />
@@ -88,14 +92,19 @@ async function ApplicationDetailLoader({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{app.position}</h1>
-          <p className="text-sm text-slate-600 dark:text-zinc-400">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {app.position}
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
             {app.companyName}
           </p>
         </div>
         <span
-          className={`text-xs font-bold px-3 py-1 rounded-full border ${STATUS_BADGE_CLASSES[app.status]}`}
+          className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border ${STATUS_BADGE_CLASSES[app.status]}`}
         >
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT_CLASSES[app.status]}`}
+          />
           {STATUS_LABELS[app.status]}
         </span>
       </div>

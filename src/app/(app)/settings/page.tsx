@@ -10,17 +10,16 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
-          Pengaturan Akun & Pengingat
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
-          Kelola pengingat email interview dan ambang hari saran Ghosted kamu.
+        <h1 className="text-2xl font-semibold tracking-tight">Pengaturan</h1>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          Kelola profil, pengingat email interview, dan parameter deteksi
+          Ghosted kamu.
         </p>
       </div>
 
       <Suspense
         fallback={
-          <div className="h-80 rounded-2xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-80 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
         }
       >
         <SettingsLoader />

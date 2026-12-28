@@ -9,18 +9,18 @@ export default function DocumentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
-          Document Vault (CV & Surat Lamaran)
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Document Vault
         </h1>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
-          Simpan berbagai versi CV atau Cover Letter di Vercel Blob dan tautkan
-          ke lamaran spesifik.
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          Simpan berbagai versi CV, Cover Letter, dan portofolio di cloud
+          storage lalu tautkan ke lamaran spesifik.
         </p>
       </div>
 
       <Suspense
         fallback={
-          <div className="h-72 rounded-2xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
+          <div className="h-72 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
         }
       >
         <DocumentsContent />
