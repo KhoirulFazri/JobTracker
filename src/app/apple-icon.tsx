@@ -32,8 +32,8 @@ export default function AppleIcon() {
         <img
           src={dataUri}
           alt=""
-          width={230}
-          height={230}
+          width={220}
+          height={220}
           style={{
             objectFit: "cover",
           }}

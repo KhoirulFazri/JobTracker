@@ -16,7 +16,7 @@ export function BrandMark({
       <img
         src="/logo-3d.jpg"
         alt=""
-        className="h-full w-full object-cover scale-[1.28]"
+        className="h-full w-full object-cover scale-[1.22]"
       />
       <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/15" />
     </div>

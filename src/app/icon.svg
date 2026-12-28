@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#121215" />
+  <defs>
+    <linearGradient id="j-prog" x1="7" y1="24" x2="24" y2="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="65%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#3F3F46" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="#111114" />
   <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="rgba(255,255,255,0.18)" />
-  <path d="M12.5 9.5C12.5 8.12 13.62 7 15 7H17C18.38 7 19.5 8.12 19.5 9.5V11H12.5V9.5Z" stroke="#E4E4E7" stroke-width="2" />
-  <rect x="6" y="10.5" width="20" height="14.5" rx="4.5" fill="#27272A" stroke="#52525B" stroke-width="1" />
-  <path d="M6.5 16.5C11.5 18.2 20.5 18.2 25.5 16.5" stroke="#52525B" stroke-width="1.2" stroke-linecap="round" />
-  <circle cx="24" cy="10" r="5.5" fill="#10B981" stroke="#121215" stroke-width="1.5" />
-  <path d="M21.8 10.1L23.3 11.6L26.3 8.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Briefcase handle -->
+  <path d="M12.5 9V7.5C12.5 6.4 13.4 5.5 14.5 5.5H17.5C18.6 5.5 19.5 6.4 19.5 7.5V9" stroke="#52525B" stroke-width="2.1" stroke-linecap="round" />
+  <!-- Interlocking T (top-left lid + center stem) -->
+  <path d="M7.5 11.2H18.5M13 11.2V19.2" stroke="#52525B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M7.8 9.8H18.2" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linecap="round" />
+  <!-- Interlocking J (right wall + glowing emerald bottom + left hook) -->
+  <path d="M23.5 11.2V20.2C23.5 23.4 21.1 25.5 17.8 25.5H12.8C9.5 25.5 7.5 23.4 7.5 20.4V17.2" stroke="#27272A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M23.5 15.5V20.2C23.5 23.4 21.1 25.5 17.8 25.5H12.8C9.5 25.5 7.5 23.4 7.5 20.4V18.2" stroke="url(#j-prog)" stroke-width="3.4" stroke-linecap="round" />
+  <!-- Top-right checkmark badge -->
+  <circle cx="24.6" cy="9.4" r="4.8" fill="#10B981" stroke="#111114" stroke-width="1.2" />
+  <path d="M22.6 9.5L24 10.9L26.7 8.1" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
