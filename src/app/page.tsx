@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo, BrandMark } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
   Briefcase,
@@ -17,13 +18,11 @@ export default function LandingPage() {
       {/* Header */}
       <header className="sticky top-0 z-40 glass-nav border-b border-black/10 dark:border-white/10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
-              <Briefcase className="h-3.5 w-3.5" />
-            </div>
-            <span className="font-semibold text-sm tracking-tight">
-              JobTracker
-            </span>
+          <Link href="/" className="group">
+            <BrandLogo
+              size="sm"
+              className="transition-transform group-hover:scale-[1.02]"
+            />
           </Link>
 
           <div className="flex items-center gap-2">
@@ -116,7 +115,8 @@ export default function LandingPage() {
 
       <footer className="border-t border-black/10 dark:border-white/10 py-6">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500">
-          <span className="font-medium text-black dark:text-white">
+          <span className="inline-flex items-center gap-2 font-medium text-black dark:text-white">
+            <BrandMark size="sm" className="h-5 w-5 rounded-md" />
             JobTracker
           </span>
           <Link

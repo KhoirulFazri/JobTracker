@@ -10,9 +10,9 @@ import {
   FileText,
   Settings,
   LogOut,
-  Briefcase,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { BrandLogo } from "@/components/brand-logo";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Ringkasan", icon: LayoutDashboard },
@@ -116,11 +116,8 @@ function MobileBottomNavList({ pathname }: { pathname: string }) {
 export function MobileTopHeader({ userSlot }: { userSlot: React.ReactNode }) {
   return (
     <header className="md:hidden sticky top-0 z-30 h-14 px-4 glass-nav border-b border-white/75 dark:border-white/12 flex items-center justify-between">
-      <Link href="/dashboard" className="flex items-center gap-2">
-        <div className="h-7 w-7 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
-          <Briefcase className="h-3.5 w-3.5" />
-        </div>
-        <span className="font-semibold text-sm tracking-tight">JobTracker</span>
+      <Link href="/dashboard">
+        <BrandLogo size="sm" />
       </Link>
       {userSlot}
     </header>

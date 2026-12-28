@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Briefcase } from "lucide-react";
 import { eq } from "drizzle-orm";
 import {
   SidebarNav,
@@ -8,6 +7,7 @@ import {
   MobileTopHeader,
   SignOutButton,
 } from "@/components/app-nav";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { requireUser } from "@/lib/auth";
 import { getDb } from "@/db";
@@ -24,13 +24,8 @@ export default function AuthenticatedAppLayout({
       {/* Desktop Left Sidebar */}
       <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 glass-nav border-r border-white/80 dark:border-white/15">
         <div className="h-16 px-5 flex items-center justify-between border-b border-black/8 dark:border-white/10">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
-              <Briefcase className="h-4 w-4" />
-            </div>
-            <span className="font-semibold text-base tracking-tight">
-              JobTracker
-            </span>
+          <Link href="/dashboard">
+            <BrandLogo size="md" />
           </Link>
           <ThemeToggle />
         </div>

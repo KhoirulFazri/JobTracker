@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #0a0a0c; }
+    .rim { stroke: rgba(255, 255, 255, 0.22); }
+    .fg { stroke: #ffffff; }
+    .dot { fill: #ffffff; fill-opacity: 0.45; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #f4f4f6; }
+      .rim { stroke: rgba(0, 0, 0, 0.14); }
+      .fg { stroke: #09090b; }
+      .dot { fill: #09090b; fill-opacity: 0.42; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="8" />
+  <rect class="rim" x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke-width="1" />
+  <circle class="dot" cx="10.2" cy="14.7" r="1.95" />
+  <path class="fg" d="M9 9.7H23" stroke-width="3.1" stroke-linecap="round" />
+  <path class="fg" d="M17.8 9.7V19.1A4.2 4.2 0 0 1 9.4 19.1" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

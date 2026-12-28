@@ -3,8 +3,9 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Briefcase, Loader2, ArrowLeft } from "lucide-react";
+import { Loader2, ArrowLeft } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function SignInPage() {
@@ -67,13 +68,8 @@ function SignInForm() {
 
   return (
     <div className="w-full max-w-sm mx-auto rounded-2xl glass-panel anim-fade-up p-6 sm:p-8">
-      <div className="flex items-center gap-2.5 mb-6">
-        <div className="h-8 w-8 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
-          <Briefcase className="h-4 w-4" />
-        </div>
-        <span className="font-semibold text-base tracking-tight">
-          JobTracker
-        </span>
+      <div className="mb-6">
+        <BrandLogo size="md" />
       </div>
 
       <h1 className="text-xl font-semibold tracking-tight">Masuk</h1>
