@@ -33,8 +33,7 @@ export function SettingsClient({
   } | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const inputClass =
-    "w-full rounded-xl glass-subtle px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition";
+  const inputClass = "glass-input";
   const optionClass =
     "bg-white text-black dark:bg-neutral-950 dark:text-white";
 

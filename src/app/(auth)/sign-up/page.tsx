@@ -95,7 +95,7 @@ export default function SignUpPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Budi Santoso"
-              className="w-full rounded-xl glass-subtle px-3.5 py-2.5 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 focus:border-black/40 dark:focus:border-white/40 transition"
+              className="glass-input"
             />
           </div>
 
@@ -110,7 +110,7 @@ export default function SignUpPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@email.com"
-              className="w-full rounded-xl glass-subtle px-3.5 py-2.5 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 focus:border-black/40 dark:focus:border-white/40 transition"
+              className="glass-input"
             />
           </div>
 
@@ -126,7 +126,7 @@ export default function SignUpPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimal 8 karakter"
-              className="w-full rounded-xl glass-subtle px-3.5 py-2.5 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 focus:border-black/40 dark:focus:border-white/40 transition"
+              className="glass-input"
             />
           </div>
 

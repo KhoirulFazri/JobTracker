@@ -67,8 +67,7 @@ export function SchedulesManager({
   );
   const completed = schedules.filter((s) => s.completed);
 
-  const inputClass =
-    "w-full rounded-xl glass-subtle px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition";
+  const inputClass = "glass-input";
   const optionClass =
     "bg-white text-black dark:bg-neutral-950 dark:text-white";
 
@@ -222,31 +221,36 @@ export function SchedulesManager({
       ) : null}
 
       {isModalOpen ? (
-        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl glass-modal p-5 sm:p-6">
-            <div className="flex items-center justify-between mb-4">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="w-full sm:max-w-md max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl glass-modal overflow-hidden">
+            <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-black/10 dark:border-white/10 shrink-0">
               <h2 className="text-base font-semibold tracking-tight">
                 Tambah Jadwal Interview / Tes
               </h2>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-lg text-neutral-500 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
+                aria-label="Tutup"
+                className="p-1.5 rounded-lg text-neutral-500 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {error ? (
-              <div className="mb-3 p-3 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs font-medium">
-                {error}
-              </div>
-            ) : null}
+            <form
+              id="add-schedule-form"
+              action={handleCreate}
+              className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-4"
+            >
+              {error ? (
+                <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs font-medium">
+                  {error}
+                </div>
+              ) : null}
 
-            <form action={handleCreate} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-medium mb-1">
-                  Pilih Lamaran *
+                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+                  Pilih Lamaran <span className="text-neutral-400">*</span>
                 </label>
                 <select name="applicationId" required className={inputClass}>
                   {applicationOptions.map((opt) => (
@@ -257,9 +261,9 @@ export function SchedulesManager({
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-medium mb-1">
+                  <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                     Tahap
                   </label>
                   <select
@@ -275,7 +279,7 @@ export function SchedulesManager({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium mb-1">
+                  <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                     Durasi (menit)
                   </label>
                   <input
@@ -288,8 +292,8 @@ export function SchedulesManager({
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1">
-                  Judul Jadwal *
+                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+                  Judul Jadwal <span className="text-neutral-400">*</span>
                 </label>
                 <input
                   name="title"
@@ -300,8 +304,8 @@ export function SchedulesManager({
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1">
-                  Waktu Mulai *
+                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+                  Waktu Mulai <span className="text-neutral-400">*</span>
                 </label>
                 <input
                   name="scheduledAt"
@@ -312,7 +316,7 @@ export function SchedulesManager({
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1">
+                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                   Link Meeting / Lokasi
                 </label>
                 <input
@@ -323,7 +327,7 @@ export function SchedulesManager({
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1">
+                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                   Catatan Persiapan
                 </label>
                 <textarea
@@ -333,27 +337,28 @@ export function SchedulesManager({
                   className={inputClass}
                 />
               </div>
-
-              <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl glass-subtle text-xs font-medium"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-black text-white dark:bg-white dark:text-black text-xs font-medium"
-                >
-                  {isPending ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : null}
-                  Simpan
-                </button>
-              </div>
             </form>
+
+            <div className="px-5 sm:px-6 py-3.5 border-t border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] flex justify-end gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="h-9 px-4 rounded-xl border border-black/15 dark:border-white/15 bg-white/80 dark:bg-white/[0.05] text-xs font-medium hover:bg-black/[0.05] dark:hover:bg-white/[0.1] transition"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                form="add-schedule-form"
+                disabled={isPending}
+                className="h-9 inline-flex items-center gap-2 px-5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black disabled:opacity-60 text-xs font-medium transition"
+              >
+                {isPending ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : null}
+                Simpan
+              </button>
+            </div>
           </div>
         </div>
       ) : null}

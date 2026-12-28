@@ -112,13 +112,13 @@ export function PipelineBoard({
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="h-4 w-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari perusahaan, posisi, atau lokasi..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-panel text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition"
+            className="glass-input pl-10 pr-4"
           />
         </div>
 
@@ -500,36 +500,49 @@ function AddApplicationModal({
     });
   }
 
-  const inputClass =
-    "w-full rounded-xl glass-subtle px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20 transition";
+  const inputClass = "glass-input";
+  const optionClass =
+    "bg-white text-black dark:bg-neutral-950 dark:text-white";
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl glass-modal p-5 sm:p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold tracking-tight">
-            Tambah Lamaran Baru
-          </h2>
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="w-full sm:max-w-lg max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl glass-modal overflow-hidden">
+        {/* Sticky Modal Header */}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-black/10 dark:border-white/10 shrink-0">
+          <div>
+            <h2 className="text-base font-semibold tracking-tight">
+              Tambah Lamaran Baru
+            </h2>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              Simpan posisi yang dilamar ke pipeline kamu.
+            </p>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-neutral-500 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
+            aria-label="Tutup"
+            className="p-1.5 rounded-lg text-neutral-500 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {error ? (
-          <div className="mb-4 p-3 rounded-xl border border-black/30 dark:border-white/30 bg-black/[0.06] dark:bg-white/[0.08] text-xs font-medium">
-            {error}
-          </div>
-        ) : null}
+        {/* Scrollable Form Body */}
+        <form
+          id="add-application-form"
+          action={handleSubmit}
+          className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-4"
+        >
+          {error ? (
+            <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs font-medium">
+              {error}
+            </div>
+          ) : null}
 
-        <form action={handleSubmit} className="space-y-3.5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
-                Perusahaan *
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+                Perusahaan <span className="text-neutral-400">*</span>
               </label>
               <input
                 name="companyName"
@@ -539,8 +552,8 @@ function AddApplicationModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
-                Posisi *
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+                Posisi <span className="text-neutral-400">*</span>
               </label>
               <input
                 name="position"
@@ -551,9 +564,9 @@ function AddApplicationModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Status Awal
               </label>
               <select
@@ -562,18 +575,14 @@ function AddApplicationModal({
                 className={inputClass}
               >
                 {APPLICATION_STATUSES.map((st) => (
-                  <option
-                    key={st}
-                    value={st}
-                    className="bg-white text-black dark:bg-neutral-950 dark:text-white"
-                  >
+                  <option key={st} value={st} className={optionClass}>
                     {STATUS_LABELS[st]}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Sistem Kerja
               </label>
               <select
@@ -582,11 +591,7 @@ function AddApplicationModal({
                 className={inputClass}
               >
                 {WORK_MODES.map((wm) => (
-                  <option
-                    key={wm}
-                    value={wm}
-                    className="bg-white text-black dark:bg-neutral-950 dark:text-white"
-                  >
+                  <option key={wm} value={wm} className={optionClass}>
                     {WORK_MODE_LABELS[wm]}
                   </option>
                 ))}
@@ -594,9 +599,9 @@ function AddApplicationModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Lokasi / Kota
               </label>
               <input
@@ -606,7 +611,7 @@ function AddApplicationModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Sumber Lowongan
               </label>
               <input
@@ -618,7 +623,7 @@ function AddApplicationModal({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
               URL Lowongan
             </label>
             <input
@@ -629,9 +634,9 @@ function AddApplicationModal({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Gaji Min (IDR)
               </label>
               <input
@@ -642,7 +647,7 @@ function AddApplicationModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Gaji Max (IDR)
               </label>
               <input
@@ -655,22 +660,15 @@ function AddApplicationModal({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
               Versi CV / Dokumen yang Dikirim
             </label>
             <select name="documentId" defaultValue="" className={inputClass}>
-              <option
-                value=""
-                className="bg-white text-black dark:bg-neutral-950 dark:text-white"
-              >
+              <option value="" className={optionClass}>
                 Belum ditautkan
               </option>
               {documents.map((doc) => (
-                <option
-                  key={doc.id}
-                  value={doc.id}
-                  className="bg-white text-black dark:bg-neutral-950 dark:text-white"
-                >
+                <option key={doc.id} value={doc.id} className={optionClass}>
                   {doc.label}
                 </option>
               ))}
@@ -678,35 +676,37 @@ function AddApplicationModal({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
               Catatan
             </label>
             <textarea
               name="notes"
-              rows={2}
+              rows={3}
               placeholder="Tech stack, catatan posisi, atau nama perekrut..."
               className={inputClass}
             />
           </div>
-
-          <div className="pt-2 flex items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl glass-subtle text-xs font-medium hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              disabled={isPending}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black disabled:opacity-60 text-xs font-medium transition"
-            >
-              {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-              Simpan Lamaran
-            </button>
-          </div>
         </form>
+
+        {/* Sticky Modal Footer */}
+        <div className="px-5 sm:px-6 py-3.5 border-t border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] flex items-center justify-end gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-9 px-4 rounded-xl border border-black/15 dark:border-white/15 bg-white/80 dark:bg-white/[0.05] text-xs font-medium hover:bg-black/[0.05] dark:hover:bg-white/[0.1] transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            form="add-application-form"
+            disabled={isPending}
+            className="h-9 inline-flex items-center gap-2 px-5 rounded-xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black disabled:opacity-60 text-xs font-medium transition"
+          >
+            {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+            Simpan Lamaran
+          </button>
+        </div>
       </div>
     </div>
   );
