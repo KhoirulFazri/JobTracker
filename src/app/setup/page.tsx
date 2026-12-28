@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { CheckCircle2, AlertCircle, ArrowLeft, Database } from "lucide-react";
 import { connection } from "next/server";
+import { isDatabaseConfigured } from "@/db";
 
 export default function SetupPage() {
   return (
@@ -75,7 +76,7 @@ async function EnvStatusList() {
       key: "DATABASE_URL",
       label: "Neon Postgres Database",
       required: true,
-      configured: Boolean(process.env.DATABASE_URL),
+      configured: isDatabaseConfigured(),
     },
     {
       key: "BETTER_AUTH_SECRET",

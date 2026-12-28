@@ -23,5 +23,7 @@ export function getDb() {
 }
 
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL);
+  const url = process.env.DATABASE_URL?.trim();
+  if (!url || url.includes("ep-example.")) return false;
+  return url.startsWith("postgres://") || url.startsWith("postgresql://");
 }

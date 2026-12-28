@@ -70,8 +70,16 @@ function SignInForm() {
       </p>
 
       {error ? (
-        <div className="mt-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm">
-          {error}
+        <div className="mt-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm space-y-1.5">
+          <p>{error}</p>
+          {error.includes(".env.local") || error.includes("db:push") ? (
+            <Link
+              href="/setup"
+              className="inline-block font-semibold underline"
+            >
+              Buka Panduan Konfigurasi (/setup) →
+            </Link>
+          ) : null}
         </div>
       ) : null}
 

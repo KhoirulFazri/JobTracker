@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
+import { isDatabaseConfigured } from "@/db";
 
 export function proxy(request: NextRequest) {
-  if (!process.env.DATABASE_URL) {
+  if (!isDatabaseConfigured()) {
     return NextResponse.redirect(new URL("/setup", request.url));
   }
 
