@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import {
   Plus,
@@ -13,6 +13,8 @@ import {
   List,
   X,
   Loader2,
+  ChevronDown,
+  Check,
 } from "lucide-react";
 import {
   APPLICATION_STATUSES,
@@ -69,6 +71,7 @@ export function PipelineBoard({
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverStatus, setDragOverStatus] =
     useState<ApplicationStatus | null>(null);
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -350,7 +353,9 @@ export function PipelineBoard({
           filteredItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl glass-panel p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+              className={`relative rounded-2xl glass-panel p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${
+                openDropdownId === item.id ? "z-30" : "z-0"
+              }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -366,28 +371,20 @@ export function PipelineBoard({
                     </p>
                   </div>
 
-                  <select
-                    aria-label="Ubah status lamaran"
+                  <StatusDropdownPill
+                    status={item.status}
                     disabled={isPending}
-                    value={item.status}
-                    onChange={(e) =>
-                      handleStatusChange(
-                        item.id,
-                        e.target.value as ApplicationStatus
-                      )
+                    isOpen={openDropdownId === item.id}
+                    onOpenChange={(open) =>
+                      setOpenDropdownId(open ? item.id : null)
                     }
-                    className={`text-xs font-medium px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none ${STATUS_BADGE_CLASSES[item.status]}`}
-                  >
-                    {APPLICATION_STATUSES.map((st) => (
-                      <option
-                        key={st}
-                        value={st}
-                        className="bg-white text-black dark:bg-neutral-950 dark:text-white"
-                      >
-                        {STATUS_LABELS[st]}
-                      </option>
-                    ))}
-                  </select>
+                    onSelect={(nextStatus) => {
+                      setOpenDropdownId(null);
+                      if (nextStatus !== item.status) {
+                        handleStatusChange(item.id, nextStatus);
+                      }
+                    }}
+                  />
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
@@ -449,6 +446,107 @@ export function PipelineBoard({
           documents={documents}
           onClose={() => setIsModalOpen(false)}
         />
+      ) : null}
+    </div>
+  );
+}
+
+function StatusDropdownPill({
+  status,
+  disabled,
+  isOpen,
+  onOpenChange,
+  onSelect,
+}: {
+  status: ApplicationStatus;
+  disabled: boolean;
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSelect: (nextStatus: ApplicationStatus) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handlePointerDown(e: MouseEvent) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        onOpenChange(false);
+      }
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        onOpenChange(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onOpenChange]);
+
+  return (
+    <div ref={containerRef} className="relative shrink-0">
+      <button
+        type="button"
+        disabled={disabled}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-label={`Ubah status lamaran (${STATUS_LABELS[status]})`}
+        onClick={() => onOpenChange(!isOpen)}
+        className={`inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-full border text-xs font-medium whitespace-nowrap transition cursor-pointer disabled:opacity-50 ${STATUS_BADGE_CLASSES[status]}`}
+      >
+        <span
+          className={`h-1.5 w-1.5 rounded-full shrink-0 ${STATUS_DOT_CLASSES[status]}`}
+        />
+        <span>{STATUS_LABELS[status]}</span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 opacity-70 transition-transform ${
+            isOpen ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {isOpen ? (
+        <div
+          role="listbox"
+          className="absolute right-0 mt-1.5 w-40 rounded-xl glass-modal p-1 z-40"
+        >
+          {APPLICATION_STATUSES.map((st) => {
+            const active = st === status;
+            return (
+              <button
+                key={st}
+                type="button"
+                role="option"
+                aria-selected={active}
+                onClick={() => onSelect(st)}
+                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition ${
+                  active
+                    ? "bg-black/[0.07] dark:bg-white/[0.12] font-semibold text-black dark:text-white"
+                    : "text-neutral-700 dark:text-neutral-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+                }`}
+              >
+                <span className="inline-flex items-center gap-2 min-w-0">
+                  <span
+                    className={`h-2 w-2 rounded-full shrink-0 ${STATUS_DOT_CLASSES[st]}`}
+                  />
+                  <span className="truncate">{STATUS_LABELS[st]}</span>
+                </span>
+                {active ? (
+                  <Check className="h-3.5 w-3.5 shrink-0 text-black dark:text-white" />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
       ) : null}
     </div>
   );
