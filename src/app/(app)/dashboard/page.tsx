@@ -128,29 +128,33 @@ async function DashboardAnalyticsContent() {
           label="Lamaran Aktif"
           value={String(analytics.activeApplications)}
           subtext="Selain Wishlist, Rejected, & Ghosted"
+          staggerClass="anim-stagger-1"
         />
         <KpiCard
           icon={<TrendingUp className="h-4 w-4" />}
           label="Rasio Interview"
           value={`${analytics.interviewRatePercent}%`}
           subtext={`${analytics.everInterviewedCount} dari ${analytics.submittedApplications} lamaran terkirim`}
+          staggerClass="anim-stagger-2"
         />
         <KpiCard
           icon={<CalendarClock className="h-4 w-4" />}
           label="Respons HR"
           value={`${analytics.responseRatePercent}%`}
           subtext={`${analytics.everScreenedCount} mencapai tahap seleksi`}
+          staggerClass="anim-stagger-3"
         />
         <KpiCard
           icon={<Award className="h-4 w-4" />}
           label="Offer Diterima"
           value={String(analytics.everOfferedCount)}
           subtext={`Konversi offer ${analytics.offerRatePercent}%`}
+          staggerClass="anim-stagger-4"
         />
       </div>
 
       {/* Funnel + Non-Active Separation */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 anim-fade-up anim-stagger-2">
         <div className="lg:col-span-2 rounded-2xl glass-panel p-5 sm:p-6">
           <div className="mb-5">
             <h2 className="font-semibold text-base tracking-tight">
@@ -230,7 +234,7 @@ async function DashboardAnalyticsContent() {
       </div>
 
       {/* Upcoming Interviews & Status History */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 anim-fade-up anim-stagger-3">
         <div className="rounded-2xl glass-panel p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-base tracking-tight flex items-center gap-2">
@@ -380,14 +384,16 @@ function KpiCard({
   label,
   value,
   subtext,
+  staggerClass = "",
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   subtext: string;
+  staggerClass?: string;
 }) {
   return (
-    <div className="rounded-2xl glass-panel glass-interactive p-5">
+    <div className={`rounded-2xl glass-panel glass-interactive anim-fade-up ${staggerClass} p-5`}>
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
           {label}
@@ -431,7 +437,7 @@ function FunnelBar({
       </div>
       <div className="h-2 w-full rounded-full bg-black/[0.07] dark:bg-white/[0.1] overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all ${barClass}`}
+          className={`h-full rounded-full anim-bar transition-all ${barClass}`}
           style={{ width: `${Math.min(100, pct)}%` }}
         />
       </div>

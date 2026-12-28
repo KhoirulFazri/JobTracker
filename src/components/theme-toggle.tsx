@@ -50,12 +50,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={() => applyTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
       title={isDark ? "Mode Terang" : "Mode Gelap"}
-      className={`inline-flex items-center justify-center h-8 w-8 rounded-lg glass-subtle text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition ${className}`}
+      className={`inline-flex items-center justify-center h-8 w-8 rounded-lg glass-subtle text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.1] active:scale-90 transition ${className}`}
     >
       {isDark ? (
-        <Sun className="h-4 w-4" />
+        <Sun key="sun" className="h-4 w-4 anim-icon" />
       ) : (
-        <Moon className="h-4 w-4" />
+        <Moon key="moon" className="h-4 w-4 anim-icon" />
       )}
     </button>
   );

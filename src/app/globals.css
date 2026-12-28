@@ -54,7 +54,7 @@ body {
 
   .glass-backdrop {
     position: fixed;
-    inset: 0;
+    inset: -4%;
     z-index: -10;
     pointer-events: none;
     background-color: #ececef;
@@ -68,7 +68,8 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transform: translateZ(0);
+    animation: silk-drift 24s ease-in-out infinite alternate;
+    will-change: transform;
   }
 
   :root.dark .glass-backdrop {
@@ -119,13 +120,14 @@ body {
   /* Hover specular elevation for interactive glass cards */
   .glass-interactive {
     transition:
-      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      background 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease;
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 200ms ease,
+      border-color 200ms ease,
+      box-shadow 220ms ease;
   }
 
   .glass-interactive:hover {
+    transform: translateY(-2px);
     background: linear-gradient(
       145deg,
       rgba(255, 255, 255, 0.88) 0%,
@@ -137,6 +139,10 @@ body {
       inset 1px 0 0 rgba(255, 255, 255, 0.85),
       0 0 0 1px rgba(0, 0, 0, 0.1),
       0 18px 38px -16px rgba(0, 0, 0, 0.22);
+  }
+
+  .glass-interactive:active {
+    transform: translateY(0) scale(0.995);
   }
 
   :root.dark .glass-interactive:hover {
@@ -310,6 +316,140 @@ body {
 
   :root.dark select.glass-input {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b5b5be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  /* Motion utilities (backwards fill releases transform after entrance so fixed modals/z-index stay intact) */
+  .anim-fade-up {
+    animation: fade-up 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .anim-stagger-1 {
+    animation-delay: 45ms;
+  }
+
+  .anim-stagger-2 {
+    animation-delay: 90ms;
+  }
+
+  .anim-stagger-3 {
+    animation-delay: 135ms;
+  }
+
+  .anim-stagger-4 {
+    animation-delay: 180ms;
+  }
+
+  .anim-backdrop {
+    animation: backdrop-in 180ms ease-out backwards;
+  }
+
+  .anim-modal {
+    animation: modal-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .anim-popover {
+    transform-origin: top right;
+    animation: popover-in 160ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .anim-bar {
+    transform-origin: left center;
+    animation: bar-grow 580ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .anim-icon {
+    animation: icon-pop 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes silk-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-1.4%, -1%, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(1.2%, 1.2%, 0) scale(1.05);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes icon-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-backdrop,
+  .anim-fade-up,
+  .anim-backdrop,
+  .anim-modal,
+  .anim-popover,
+  .anim-bar,
+  .anim-icon {
+    animation: none !important;
+  }
+
+  .glass-interactive:hover,
+  .glass-interactive:active {
+    transform: none !important;
   }
 }
 

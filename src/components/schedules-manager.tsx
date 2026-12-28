@@ -227,8 +227,8 @@ export function SchedulesManager({
       ) : null}
 
       {isModalOpen ? (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="w-full sm:max-w-md max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl glass-modal overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm anim-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="w-full sm:max-w-md max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl glass-modal anim-modal overflow-hidden">
             <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-black/10 dark:border-white/10 shrink-0">
               <h2 className="text-base font-semibold tracking-tight">
                 Tambah Jadwal Interview / Tes
@@ -387,7 +387,7 @@ function ScheduleCard({
 }) {
   return (
     <div
-      className={`rounded-2xl glass-panel p-4 sm:p-5 flex items-start justify-between gap-3 ${
+      className={`rounded-2xl glass-panel glass-interactive anim-fade-up p-4 sm:p-5 flex items-start justify-between gap-3 ${
         isOverdue ? "ring-1 ring-black/35 dark:ring-white/35" : ""
       } ${item.completed ? "opacity-60" : ""}`}
     >

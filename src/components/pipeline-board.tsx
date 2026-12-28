@@ -232,7 +232,7 @@ export function PipelineBoard({
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 h-10 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 text-xs sm:text-sm transition"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 h-10 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-medium px-4 text-xs sm:text-sm active:scale-[0.97] transition"
           >
             <Plus className="h-4 w-4" />
             Tambah Lamaran
@@ -444,8 +444,8 @@ export function PipelineBoard({
             displayedListItems.map((item) => (
               <div
                 key={item.id}
-                className={`relative rounded-2xl glass-panel glass-interactive p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${
-                  openDropdownId === item.id ? "z-30" : "z-0"
+                className={`relative rounded-2xl glass-panel anim-fade-up p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${
+                  openDropdownId === item.id ? "z-30" : "z-0 glass-interactive"
                 }`}
               >
                 <div>
@@ -629,7 +629,7 @@ function StatusDropdownPill({
       {isOpen ? (
         <div
           role="listbox"
-          className="absolute right-0 mt-1.5 w-40 rounded-xl glass-modal p-1 z-40"
+          className="absolute right-0 mt-1.5 w-40 rounded-xl glass-modal anim-popover p-1 z-40"
         >
           {APPLICATION_STATUSES.map((st) => {
             const active = st === status;
@@ -715,8 +715,8 @@ function AddApplicationModal({
     "bg-white text-black dark:bg-neutral-950 dark:text-white";
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="w-full sm:max-w-lg max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl glass-modal overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm anim-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="w-full sm:max-w-lg max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl glass-modal anim-modal overflow-hidden">
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-black/10 dark:border-white/10 shrink-0">
           <div>
             <h2 className="text-base font-semibold tracking-tight">

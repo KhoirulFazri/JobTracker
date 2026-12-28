@@ -60,7 +60,7 @@ export function GhostedSuggestionsBanner({
       </div>
 
       {expanded ? (
-        <div className="mt-3.5 pt-3.5 border-t border-black/10 dark:border-white/10 space-y-2">
+        <div className="mt-3.5 pt-3.5 border-t border-black/10 dark:border-white/10 space-y-2 anim-fade-up">
           {suggestions.slice(0, 6).map((item) => (
             <div
               key={item.applicationId}

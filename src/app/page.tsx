@@ -47,7 +47,7 @@ export default function LandingPage() {
       <main className="flex-1">
         {/* Hero */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl anim-fade-up">
             <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-3">
               Web app responsif · Gratis tanpa batas kuota
             </p>
@@ -79,7 +79,7 @@ export default function LandingPage() {
           </div>
 
           {/* Feature Grid */}
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 anim-fade-up anim-stagger-2">
             <FeatureItem
               icon={<TrendingUp className="h-4 w-4" />}
               title="Rasio dari riwayat status"

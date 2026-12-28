@@ -66,7 +66,7 @@ function SignInForm() {
   }
 
   return (
-    <div className="w-full max-w-sm mx-auto rounded-2xl glass-panel p-6 sm:p-8">
+    <div className="w-full max-w-sm mx-auto rounded-2xl glass-panel anim-fade-up p-6 sm:p-8">
       <div className="flex items-center gap-2.5 mb-6">
         <div className="h-8 w-8 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
           <Briefcase className="h-4 w-4" />
