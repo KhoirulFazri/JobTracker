@@ -72,7 +72,7 @@ function SignInForm() {
           <Briefcase className="h-4 w-4" />
         </div>
         <span className="font-semibold text-base tracking-tight">
-          LacakKarir
+          JobTracker
         </span>
       </div>
 

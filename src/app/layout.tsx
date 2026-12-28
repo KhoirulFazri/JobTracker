@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LacakKarir | Manajemen Lamaran Kerja Modern",
+  title: "JobTracker | Manajemen Lamaran Kerja Modern",
   description:
     "Kelola lamaran kerja, riwayat status akurat, multi-jadwal interview dengan pengingat email, dan Document Vault CV secara rapi di laptop maupun ponsel.",
 };

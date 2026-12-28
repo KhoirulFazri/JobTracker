@@ -12,7 +12,7 @@ function getResendClient() {
 }
 
 function getFromAddress() {
-  return process.env.EMAIL_FROM || "LacakKarir <onboarding@resend.dev>";
+  return process.env.EMAIL_FROM || "JobTracker <onboarding@resend.dev>";
 }
 
 function getAppBaseUrl() {
@@ -93,7 +93,7 @@ export async function dispatchUpcomingScheduleReminders(
       html: `
         <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px; color: #09090b; background: #ffffff;">
           <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #71717a;">
-            LacakKarir
+            JobTracker
           </p>
           <h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">
             Halo ${escapeHtml(row.owner.name)},
@@ -172,15 +172,15 @@ export async function sendTestReminderEmail(
   const { error } = await resend.emails.send({
     from: getFromAddress(),
     to: [recipientEmail],
-    subject: "Tes Pengingat Email: LacakKarir Job Tracker",
+    subject: "Tes Pengingat Email: JobTracker",
     html: `
       <div style="font-family: Inter, system-ui, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 24px; color: #09090b;">
         <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #71717a;">
-          LacakKarir
+          JobTracker
         </p>
         <h2 style="margin: 0 0 10px; font-size: 20px; font-weight: 600;">Halo ${escapeHtml(recipientName)},</h2>
         <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #52525b;">
-          Integrasi pengingat email <strong>LacakKarir</strong> sudah aktif. Kamu akan menerima email otomatis sebelum jadwal HR Screening, Technical Test, atau User Interview dimulai.
+          Integrasi pengingat email <strong>JobTracker</strong> sudah aktif. Kamu akan menerima email otomatis sebelum jadwal HR Screening, Technical Test, atau User Interview dimulai.
         </p>
       </div>
     `,

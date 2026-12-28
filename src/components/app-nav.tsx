@@ -118,7 +118,7 @@ export function MobileTopHeader({ userSlot }: { userSlot: React.ReactNode }) {
         <div className="h-7 w-7 rounded-lg bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center">
           <Briefcase className="h-3.5 w-3.5" />
         </div>
-        <span className="font-semibold text-sm tracking-tight">LacakKarir</span>
+        <span className="font-semibold text-sm tracking-tight">JobTracker</span>
       </Link>
       {userSlot}
     </header>

@@ -25,7 +25,7 @@ export default function LandingPage() {
               <Briefcase className="h-4 w-4" />
             </div>
             <span className="font-semibold text-base tracking-tight">
-              LacakKarir
+              JobTracker
             </span>
           </Link>
 
@@ -115,7 +115,7 @@ export default function LandingPage() {
                   <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                 </div>
                 <span className="text-[11px] font-medium text-zinc-400 tracking-wide">
-                  Workspace Ringkasan · LacakKarir
+                  Workspace Ringkasan · JobTracker
                 </span>
                 <span className="text-[11px] font-medium text-zinc-500">
                   Real-time Sync
@@ -288,7 +288,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-zinc-800 dark:text-zinc-200">
-              LacakKarir
+              JobTracker
             </span>
             <span>·</span>
             <span>Manajemen Lamaran Kerja Modern</span>

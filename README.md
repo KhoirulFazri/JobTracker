@@ -1,4 +1,4 @@
-# LacakKarir | Manajemen Lamaran Kerja Modern
+# JobTracker | Manajemen Lamaran Kerja Modern
 
 Aplikasi web multi-user responsif untuk mengelola lamaran kerja secara rapi di laptop maupun ponsel tanpa perlu aplikasi terpisah.
 
