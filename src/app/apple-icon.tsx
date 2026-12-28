@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = {
@@ -8,6 +10,11 @@ export const size = {
 export const contentType = "image/png";
 
 export default function AppleIcon() {
+  const logoBuffer = fs.readFileSync(
+    path.join(process.cwd(), "public", "logo-3d.jpg")
+  );
+  const dataUri = `data:image/jpeg;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -17,38 +24,20 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(145deg, #26262b 0%, #09090b 65%, #000000 100%)",
+          background: "#121215",
           borderRadius: 40,
+          overflow: "hidden",
         }}
       >
-        <svg
-          width="116"
-          height="116"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle
-            cx="7.6"
-            cy="11"
-            r="1.5"
-            fill="#ffffff"
-            fillOpacity="0.45"
-          />
-          <path
-            d="M6.75 7.25H17.25"
-            stroke="#ffffff"
-            strokeWidth="2.35"
-            strokeLinecap="round"
-          />
-          <path
-            d="M13.35 7.25V14.35A3.15 3.15 0 0 1 7.05 14.35"
-            stroke="#ffffff"
-            strokeWidth="2.35"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <img
+          src={dataUri}
+          alt=""
+          width={230}
+          height={230}
+          style={{
+            objectFit: "cover",
+          }}
+        />
       </div>
     ),
     {
