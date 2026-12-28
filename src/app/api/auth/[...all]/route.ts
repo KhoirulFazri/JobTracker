@@ -18,12 +18,14 @@ export async function POST(request: Request) {
   }
   try {
     const res = await toNextJsHandler(getAuth()).POST(request);
-    if (res.status >= 500) {
+    if (res.status >= 400) {
       const cloned = res.clone();
       const text = await cloned.text();
+      console.error(`[auth POST ${res.status}]`, request.url, text.slice(0, 300));
       if (
-        text.includes('relation "user" does not exist') ||
-        text.includes("does not exist")
+        res.status >= 500 &&
+        (text.includes('relation "user" does not exist') ||
+          text.includes("does not exist"))
       ) {
         return Response.json(
           {
