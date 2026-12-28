@@ -453,6 +453,33 @@ body {
   }
 }
 
+/* Smooth radial View Transition for Dark <-> Light mode switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Fallback crossfade for browsers without View Transitions API */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 360ms ease,
+    border-color 360ms ease,
+    color 280ms ease,
+    box-shadow 360ms ease !important;
+}
+
 /* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
