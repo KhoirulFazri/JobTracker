@@ -8,6 +8,7 @@ import {
   MobileTopHeader,
   SignOutButton,
 } from "@/components/app-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { requireUser } from "@/lib/auth";
 import { getDb } from "@/db";
 import { applications } from "@/db/schema";
@@ -31,6 +32,7 @@ export default function AuthenticatedAppLayout({
               LacakKarir
             </span>
           </Link>
+          <ThemeToggle />
         </div>
 
         <SidebarNav />
@@ -50,13 +52,16 @@ export default function AuthenticatedAppLayout({
       {/* Mobile Top Header */}
       <MobileTopHeader
         userSlot={
-          <Suspense
-            fallback={
-              <div className="h-6 w-20 rounded-full bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
-            }
-          >
-            <MobileActiveBadge />
-          </Suspense>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Suspense
+              fallback={
+                <div className="h-6 w-20 rounded-full bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
+              }
+            >
+              <MobileActiveBadge />
+            </Suspense>
+          </div>
         }
       />
 

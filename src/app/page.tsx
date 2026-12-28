@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   Briefcase,
   CalendarClock,
@@ -50,6 +51,7 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle />
             <Link
               href="/sign-in"
               className="text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 px-3 py-2 rounded-lg transition"

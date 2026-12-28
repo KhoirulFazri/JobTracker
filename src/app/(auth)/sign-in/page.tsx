@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Briefcase, Loader2, ArrowLeft } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function SignInPage() {
   return (
     <div className="min-h-screen flex flex-col justify-center bg-zinc-50 dark:bg-zinc-950 bg-grid-neutral px-4 py-12">
-      <div className="w-full max-w-sm mx-auto mb-4">
+      <div className="w-full max-w-sm mx-auto mb-4 flex items-center justify-between">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition"
@@ -17,6 +18,7 @@ export default function SignInPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           Beranda
         </Link>
+        <ThemeToggle />
       </div>
 
       <Suspense

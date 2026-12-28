@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Briefcase, Loader2, ArrowLeft } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -41,7 +42,7 @@ export default function SignUpPage() {
 
   return (
     <div className="min-h-screen flex flex-col justify-center bg-zinc-50 dark:bg-zinc-950 bg-grid-neutral px-4 py-12">
-      <div className="w-full max-w-sm mx-auto mb-4">
+      <div className="w-full max-w-sm mx-auto mb-4 flex items-center justify-between">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition"
@@ -49,6 +50,7 @@ export default function SignUpPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           Beranda
         </Link>
+        <ThemeToggle />
       </div>
 
       <div className="w-full max-w-sm mx-auto rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
