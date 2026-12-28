@@ -56,132 +56,30 @@ body {
     position: fixed;
     inset: 0;
     z-index: -10;
-    overflow: hidden;
     pointer-events: none;
-    background:
-      linear-gradient(155deg, #f3f4f6 0%, #e4e5ea 48%, #ececef 100%);
-  }
-
-  :root.dark .glass-backdrop {
-    background:
-      linear-gradient(155deg, #0b0b0e 0%, #040406 50%, #09090c 100%);
-  }
-
-  /* Subtle monochrome dot matrix behind glass panes to make blur tangible */
-  .glass-backdrop-grid {
-    position: absolute;
-    inset: 0;
-    opacity: 0.42;
-    background-image: radial-gradient(
-      rgba(0, 0, 0, 0.16) 1px,
-      transparent 1px
-    );
-    background-size: 24px 24px;
-    mask-image: radial-gradient(
-      ellipse 80% 75% at 50% 35%,
-      black 30%,
-      transparent 100%
-    );
-  }
-
-  :root.dark .glass-backdrop-grid {
-    opacity: 0.34;
-    background-image: radial-gradient(
-      rgba(255, 255, 255, 0.2) 1px,
-      transparent 1px
-    );
-  }
-
-  /* Soft monochrome light & shadow orbs that refract behind frosted cards */
-  .glass-orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(80px);
+    background-color: #ececef;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(246, 246, 248, 0.16) 0%,
+        rgba(242, 242, 245, 0.28) 100%
+      ),
+      url("/bg-glass-light.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     transform: translateZ(0);
   }
 
-  .glass-orb-1 {
-    top: -12%;
-    left: -6%;
-    width: 36rem;
-    height: 36rem;
-    background: radial-gradient(
-      circle,
-      rgba(0, 0, 0, 0.16) 0%,
-      rgba(0, 0, 0, 0.04) 55%,
-      transparent 75%
-    );
-  }
-
-  :root.dark .glass-orb-1 {
-    background: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.2) 0%,
-      rgba(255, 255, 255, 0.06) 52%,
-      transparent 74%
-    );
-  }
-
-  .glass-orb-2 {
-    top: 26%;
-    right: -10%;
-    width: 34rem;
-    height: 34rem;
-    background: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 255, 255, 0.4) 50%,
-      transparent 74%
-    );
-  }
-
-  :root.dark .glass-orb-2 {
-    background: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.04) 52%,
-      transparent 74%
-    );
-  }
-
-  .glass-orb-3 {
-    bottom: -16%;
-    left: 28%;
-    width: 40rem;
-    height: 32rem;
-    background: radial-gradient(
-      circle,
-      rgba(0, 0, 0, 0.13) 0%,
-      rgba(0, 0, 0, 0.03) 55%,
-      transparent 75%
-    );
-  }
-
-  :root.dark .glass-orb-3 {
-    background: radial-gradient(
-      circle,
-      rgba(212, 212, 220, 0.14) 0%,
-      rgba(255, 255, 255, 0.03) 54%,
-      transparent 74%
-    );
-  }
-
-  /* Architectural hairline ring behind canvas for crisp optical refraction */
-  .glass-ring {
-    position: absolute;
-    top: 8%;
-    left: 52%;
-    width: 42rem;
-    height: 42rem;
-    transform: translateX(-50%);
-    border-radius: 9999px;
-    border: 1px solid rgba(0, 0, 0, 0.07);
-    box-shadow: inset 0 0 80px rgba(255, 255, 255, 0.45);
-  }
-
-  :root.dark .glass-ring {
-    border-color: rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 0 80px rgba(255, 255, 255, 0.04);
+  :root.dark .glass-backdrop {
+    background-color: #060608;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(6, 6, 8, 0.18) 0%,
+        rgba(4, 4, 6, 0.34) 100%
+      ),
+      url("/bg-glass-dark.jpg");
   }
 
   /* Primary frosted glass card with diagonal specular sheen & rim bevel */
@@ -189,17 +87,17 @@ body {
     position: relative;
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.76) 0%,
-      rgba(255, 255, 255, 0.46) 52%,
-      rgba(255, 255, 255, 0.62) 100%
+      rgba(255, 255, 255, 0.66) 0%,
+      rgba(255, 255, 255, 0.42) 52%,
+      rgba(255, 255, 255, 0.56) 100%
     );
     backdrop-filter: blur(22px) saturate(145%);
     -webkit-backdrop-filter: blur(22px) saturate(145%);
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.78);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 1px 0 0 rgba(255, 255, 255, 0.65),
-      0 0 0 1px rgba(0, 0, 0, 0.065),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 1px 0 0 rgba(255, 255, 255, 0.68),
+      0 0 0 1px rgba(0, 0, 0, 0.06),
       0 12px 32px -14px rgba(0, 0, 0, 0.16);
   }
 
