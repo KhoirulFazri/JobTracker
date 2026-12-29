@@ -4,9 +4,15 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { del } from "@vercel/blob";
+import { metric } from "@vercel/functions";
 import { eq } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/db";
 import * as schema from "@/db/schema";
+import {
+  sendEmailVerificationLink,
+  sendPasswordResetEmail,
+} from "@/lib/email-reminders";
 
 function createAuth() {
   const socialProviders: Record<
@@ -43,6 +49,25 @@ function createAuth() {
     },
     emailAndPassword: {
       enabled: true,
+      revokeSessionsOnPasswordReset: true,
+      async sendResetPassword({ user, url }) {
+        await sendPasswordResetEmail({
+          to: user.email,
+          name: user.name,
+          url,
+        });
+      },
+    },
+    emailVerification: {
+      sendOnSignUp: true,
+      autoSignInAfterVerification: true,
+      async sendVerificationEmail({ user, url }) {
+        await sendEmailVerificationLink({
+          to: user.email,
+          name: user.name,
+          url,
+        });
+      },
     },
     socialProviders,
     account: {
@@ -52,6 +77,28 @@ function createAuth() {
       },
     },
     user: {
+      deleteUser: {
+        enabled: true,
+        async beforeDelete(userToDelete) {
+          try {
+            const db = getDb();
+            const userDocs = await db
+              .select({ blobUrl: schema.documents.blobUrl })
+              .from(schema.documents)
+              .where(eq(schema.documents.userId, userToDelete.id));
+
+            if (
+              userDocs.length > 0 &&
+              (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)
+            ) {
+              await Promise.allSettled(userDocs.map((d) => del(d.blobUrl)));
+            }
+            metric("accounts.deleted", 1, { outcome: "success" });
+          } catch {
+            metric("accounts.deleted", 1, { outcome: "blob_cleanup_error" });
+          }
+        },
+      },
       additionalFields: {
         plan: {
           type: "string",

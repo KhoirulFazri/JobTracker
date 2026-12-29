@@ -12,6 +12,7 @@ function getResendClient() {
 }
 
 function getFromAddress() {
+  // shortcut: default onboarding@resend.dev hanya mengirim ke email pemilik akun Resend, verifikasi custom domain di Resend dan isi EMAIL_FROM untuk kirim ke semua user
   return process.env.EMAIL_FROM || "JobTracker <onboarding@resend.dev>";
 }
 
@@ -195,6 +196,100 @@ export async function sendTestReminderEmail(
 
   metric("reminders.test_email", 1, { outcome: "success" });
   return { ok: true };
+}
+
+export async function sendPasswordResetEmail(params: {
+  to: string;
+  name: string;
+  url: string;
+}): Promise<void> {
+  const resend = getResendClient();
+  if (!resend) {
+    metric("auth.email_sent", 1, { type: "reset_password", outcome: "skipped" });
+    return;
+  }
+
+  const { error } = await resend.emails.send({
+    from: getFromAddress(),
+    to: [params.to],
+    subject: "Reset Kata Sandi: JobTracker",
+    html: `
+      <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 24px; color: #09090b; background: #ffffff;">
+        <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #71717a;">
+          JobTracker
+        </p>
+        <h2 style="margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">
+          Halo ${escapeHtml(params.name)},
+        </h2>
+        <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #52525b;">
+          Kami menerima permintaan untuk mengatur ulang kata sandi akun JobTracker kamu. Klik tombol di bawah untuk membuat kata sandi baru (berlaku selama 1 jam).
+        </p>
+        <p style="margin: 0 0 20px;">
+          <a href="${escapeHtml(params.url)}" style="display: inline-block; background: #09090b; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 11px 18px; border-radius: 10px;">
+            Buat Kata Sandi Baru
+          </a>
+        </p>
+        <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #71717a;">
+          Jika kamu tidak merasa meminta reset kata sandi, abaikan email ini. Kata sandi akun kamu tidak akan berubah.
+        </p>
+      </div>
+    `,
+  });
+
+  if (error) {
+    console.error("[auth-email] Gagal mengirim email reset sandi:", error.message);
+    metric("auth.email_sent", 1, { type: "reset_password", outcome: "error" });
+    return;
+  }
+
+  metric("auth.email_sent", 1, { type: "reset_password", outcome: "success" });
+}
+
+export async function sendEmailVerificationLink(params: {
+  to: string;
+  name: string;
+  url: string;
+}): Promise<void> {
+  const resend = getResendClient();
+  if (!resend) {
+    metric("auth.email_sent", 1, { type: "verify_email", outcome: "skipped" });
+    return;
+  }
+
+  const { error } = await resend.emails.send({
+    from: getFromAddress(),
+    to: [params.to],
+    subject: "Verifikasi Email: JobTracker",
+    html: `
+      <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 24px; color: #09090b; background: #ffffff;">
+        <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #71717a;">
+          JobTracker
+        </p>
+        <h2 style="margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em;">
+          Halo ${escapeHtml(params.name)},
+        </h2>
+        <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #52525b;">
+          Klik tombol di bawah untuk memverifikasi alamat email akun JobTracker kamu. Setelah terverifikasi, kamu juga dapat masuk langsung menggunakan akun Google dengan email yang sama.
+        </p>
+        <p style="margin: 0 0 20px;">
+          <a href="${escapeHtml(params.url)}" style="display: inline-block; background: #09090b; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 11px 18px; border-radius: 10px;">
+            Verifikasi Alamat Email
+          </a>
+        </p>
+        <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #71717a;">
+          Tautan verifikasi ini berlaku selama 1 jam.
+        </p>
+      </div>
+    `,
+  });
+
+  if (error) {
+    console.error("[auth-email] Gagal mengirim email verifikasi:", error.message);
+    metric("auth.email_sent", 1, { type: "verify_email", outcome: "error" });
+    return;
+  }
+
+  metric("auth.email_sent", 1, { type: "verify_email", outcome: "success" });
 }
 
 function escapeHtml(input: string): string {

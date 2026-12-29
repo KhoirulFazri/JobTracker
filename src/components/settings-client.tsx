@@ -1,7 +1,17 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { BellRing, Send, Loader2, Ghost, Link2 } from "lucide-react";
+import {
+  BellRing,
+  Send,
+  Loader2,
+  Ghost,
+  Link2,
+  KeyRound,
+  MailCheck,
+  Trash2,
+  CheckCircle2,
+} from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import {
   updatePreferencesAction,
@@ -11,15 +21,21 @@ import {
 
 export function SettingsClient({
   userProfile,
+  security,
   usage,
   resendConfigured,
 }: {
   userProfile: {
     name: string;
     email: string;
+    emailVerified: boolean;
     emailRemindersEnabled: boolean;
     reminderHoursBefore: number;
     ghostedThresholdDays: number;
+  };
+  security: {
+    hasCredentialAccount: boolean;
+    hasGoogleAccount: boolean;
   };
   usage: {
     activeApplications: number;
@@ -33,6 +49,19 @@ export function SettingsClient({
     text: string;
   } | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [revokeOtherSessions, setRevokeOtherSessions] = useState(true);
+  const [changingPassword, setChangingPassword] = useState(false);
+
+  const [sendingVerification, setSendingVerification] = useState(false);
+
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   const inputClass = "glass-input";
   const optionClass =
@@ -54,6 +83,111 @@ export function SettingsClient({
         text: "Preferensi akun dan pengingat berhasil diperbarui.",
       });
     });
+  }
+
+  async function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setFeedback(null);
+
+    if (newPassword !== confirmNewPassword) {
+      setFeedback({
+        type: "err",
+        text: "Konfirmasi kata sandi baru tidak cocok.",
+      });
+      return;
+    }
+
+    setChangingPassword(true);
+    const { error } = await authClient.changePassword({
+      currentPassword,
+      newPassword,
+      revokeOtherSessions,
+    });
+    setChangingPassword(false);
+
+    if (error) {
+      setFeedback({
+        type: "err",
+        text:
+          error.code === "INVALID_PASSWORD"
+            ? "Kata sandi saat ini tidak sesuai."
+            : error.message || "Gagal memperbarui kata sandi.",
+      });
+      return;
+    }
+
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmNewPassword("");
+    setFeedback({
+      type: "ok",
+      text: "Kata sandi berhasil diperbarui.",
+    });
+  }
+
+  async function handleSendVerificationEmail() {
+    setFeedback(null);
+    setSendingVerification(true);
+    const { error } = await authClient.sendVerificationEmail({
+      email: userProfile.email,
+      callbackURL: "/settings",
+    });
+    setSendingVerification(false);
+
+    if (error) {
+      setFeedback({
+        type: "err",
+        text: error.message || "Gagal mengirim email verifikasi.",
+      });
+      return;
+    }
+
+    setFeedback({
+      type: "ok",
+      text: `Tautan verifikasi telah dikirim ke ${userProfile.email}.`,
+    });
+  }
+
+  async function handleDeleteAccount(e: React.FormEvent) {
+    e.preventDefault();
+    setFeedback(null);
+
+    if (deleteConfirmText.trim() !== "HAPUS") {
+      setFeedback({
+        type: "err",
+        text: "Ketik kata HAPUS dengan huruf kapital untuk konfirmasi.",
+      });
+      return;
+    }
+
+    if (security.hasCredentialAccount && !deletePassword) {
+      setFeedback({
+        type: "err",
+        text: "Masukkan kata sandi akun untuk konfirmasi penghapusan.",
+      });
+      return;
+    }
+
+    setDeletingAccount(true);
+    const { error } = await authClient.deleteUser(
+      security.hasCredentialAccount ? { password: deletePassword } : {}
+    );
+
+    if (error) {
+      setDeletingAccount(false);
+      setFeedback({
+        type: "err",
+        text:
+          error.code === "INVALID_PASSWORD"
+            ? "Kata sandi yang kamu masukkan salah."
+            : error.code === "SESSION_EXPIRED"
+              ? "Sesi login sudah lebih dari 24 jam. Keluar lalu masuk ulang terlebih dahulu sebelum menghapus akun."
+              : error.message || "Gagal menghapus akun.",
+      });
+      return;
+    }
+
+    window.location.href = "/";
   }
 
   return (
@@ -256,6 +390,193 @@ export function SettingsClient({
             </button>
           </div>
         </div>
+
+        {/* Password & Security Card */}
+        <div className="rounded-2xl glass-panel p-5 sm:p-6 space-y-4">
+          <div className="flex items-start gap-2.5">
+            <KeyRound className="h-4 w-4 text-neutral-500 mt-1 shrink-0" />
+            <div>
+              <h3 className="font-semibold text-base tracking-tight">
+                Ganti Kata Sandi
+              </h3>
+              <p className="text-xs text-neutral-500 mt-0.5">
+                {security.hasCredentialAccount
+                  ? "Perbarui kata sandi login email kamu dan cabut sesi perangkat lain jika diperlukan."
+                  : "Akun ini terdaftar melalui login Google tanpa kata sandi lokal."}
+              </p>
+            </div>
+          </div>
+
+          {security.hasCredentialAccount ? (
+            <form onSubmit={handleChangePassword} className="space-y-4 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                    Kata Sandi Saat Ini
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    autoComplete="current-password"
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    placeholder="Kata sandi lama"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                    Kata Sandi Baru
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Min. 8 karakter"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                    Konfirmasi Sandi Baru
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={confirmNewPassword}
+                    onChange={(e) => setConfirmNewPassword(e.target.value)}
+                    placeholder="Ketik ulang"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <label className="inline-flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={revokeOtherSessions}
+                    onChange={(e) => setRevokeOtherSessions(e.target.checked)}
+                    className="h-3.5 w-3.5 accent-black dark:accent-white"
+                  />
+                  Keluarkan sesi aktif di perangkat lain
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={changingPassword}
+                  className="inline-flex items-center gap-2 rounded-xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black disabled:opacity-60 font-medium px-4 py-2 text-xs transition"
+                >
+                  {changingPassword ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : null}
+                  Perbarui Kata Sandi
+                </button>
+              </div>
+            </form>
+          ) : null}
+        </div>
+
+        {/* Danger Zone: Self-Service Account Deletion */}
+        <div className="rounded-2xl glass-panel border-rose-500/25 p-5 sm:p-6 space-y-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-2.5">
+              <Trash2 className="h-4 w-4 text-rose-600 dark:text-rose-400 mt-1 shrink-0" />
+              <div>
+                <h3 className="font-semibold text-base tracking-tight text-rose-700 dark:text-rose-300">
+                  Hapus Akun Permanen
+                </h3>
+                <p className="text-xs text-neutral-500 mt-0.5 leading-relaxed">
+                  Menghapus seluruh lamaran, riwayat status, jadwal interview,
+                  kontak rekruter, dan file CV di penyimpanan secara permanen.
+                  Tindakan ini tidak dapat dibatalkan.
+                </p>
+              </div>
+            </div>
+
+            {!showDeleteConfirm ? (
+              <button
+                type="button"
+                onClick={() => setShowDeleteConfirm(true)}
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 px-3.5 py-2 text-xs font-medium transition"
+              >
+                Hapus Akun
+              </button>
+            ) : null}
+          </div>
+
+          {showDeleteConfirm ? (
+            <form
+              onSubmit={handleDeleteAccount}
+              className="pt-3 border-t border-black/10 dark:border-white/10 space-y-3"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                    Ketik <strong>HAPUS</strong> untuk konfirmasi
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={deleteConfirmText}
+                    onChange={(e) => setDeleteConfirmText(e.target.value)}
+                    placeholder="HAPUS"
+                    className={inputClass}
+                  />
+                </div>
+
+                {security.hasCredentialAccount ? (
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                      Kata Sandi Akun
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      value={deletePassword}
+                      onChange={(e) => setDeletePassword(e.target.value)}
+                      placeholder="Masukkan kata sandi"
+                      className={inputClass}
+                    />
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  disabled={deletingAccount}
+                  onClick={() => {
+                    setShowDeleteConfirm(false);
+                    setDeleteConfirmText("");
+                    setDeletePassword("");
+                  }}
+                  className="rounded-xl glass-subtle px-3.5 py-2 text-xs font-medium transition"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={
+                    deletingAccount || deleteConfirmText.trim() !== "HAPUS"
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white disabled:opacity-50 px-4 py-2 text-xs font-medium transition"
+                >
+                  {deletingAccount ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : null}
+                  Konfirmasi Hapus Permanen
+                </button>
+              </div>
+            </form>
+          ) : null}
+        </div>
       </div>
 
       {/* Account Summary Card */}
@@ -286,6 +607,18 @@ export function SettingsClient({
             <span className="font-semibold">{usage.documentsCount}</span>
           </div>
           <div className="flex justify-between pt-2 border-t border-black/10 dark:border-white/10">
+            <span className="text-neutral-500">Verifikasi Email</span>
+            <span
+              className={`font-medium ${
+                userProfile.emailVerified
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : "text-amber-700 dark:text-amber-400"
+              }`}
+            >
+              {userProfile.emailVerified ? "Terverifikasi" : "Belum verifikasi"}
+            </span>
+          </div>
+          <div className="flex justify-between">
             <span className="text-neutral-500">Email Resend</span>
             <span
               className={`font-medium ${
@@ -304,21 +637,44 @@ export function SettingsClient({
           , <strong>Rejected</strong>, dan <strong>Ghosted</strong>.
         </p>
 
-        <button
-          type="button"
-          disabled={isPending}
-          onClick={() => {
-            setFeedback(null);
-            authClient.linkSocial({
-              provider: "google",
-              callbackURL: "/settings",
-            });
-          }}
-          className="w-full inline-flex items-center justify-center gap-2 h-9 rounded-xl glass-subtle hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-medium transition cursor-pointer"
-        >
-          <Link2 className="h-3.5 w-3.5" />
-          Hubungkan Akun Google
-        </button>
+        {!userProfile.emailVerified ? (
+          <button
+            type="button"
+            disabled={sendingVerification || !resendConfigured}
+            onClick={handleSendVerificationEmail}
+            className="w-full inline-flex items-center justify-center gap-2 h-9 rounded-xl glass-subtle hover:bg-black/[0.06] dark:hover:bg-white/[0.1] disabled:opacity-60 text-xs font-medium transition cursor-pointer"
+          >
+            {sendingVerification ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <MailCheck className="h-3.5 w-3.5" />
+            )}
+            Kirim Email Verifikasi
+          </button>
+        ) : null}
+
+        {security.hasGoogleAccount ? (
+          <div className="w-full inline-flex items-center justify-center gap-2 h-9 rounded-xl glass-subtle text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            Akun Google Terhubung
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => {
+              setFeedback(null);
+              authClient.linkSocial({
+                provider: "google",
+                callbackURL: "/settings",
+              });
+            }}
+            className="w-full inline-flex items-center justify-center gap-2 h-9 rounded-xl glass-subtle hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-medium transition cursor-pointer"
+          >
+            <Link2 className="h-3.5 w-3.5" />
+            Hubungkan Akun Google
+          </button>
+        )}
       </div>
     </div>
   );

@@ -50,6 +50,7 @@ function SignInForm() {
   const searchParams = useSearchParams();
   const nextUrl = sanitizeInternalNextPath(searchParams.get("next"));
   const oauthError = mapOAuthError(searchParams.get("error"));
+  const resetSuccess = searchParams.get("reset") === "success";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -88,6 +89,12 @@ function SignInForm() {
       <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
         Masuk pakai email dan kata sandi akun kamu.
       </p>
+
+      {resetSuccess && !displayError ? (
+        <div className="mt-4 p-3 rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs font-medium">
+          Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru.
+        </div>
+      ) : null}
 
       {displayError ? (
         <div className="mt-4 p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs space-y-1.5">
@@ -136,9 +143,17 @@ function SignInForm() {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
-            Kata Sandi
-          </label>
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300">
+              Kata Sandi
+            </label>
+            <Link
+              href="/forgot-password"
+              className="text-xs font-medium text-neutral-500 hover:text-black dark:hover:text-white transition"
+            >
+              Lupa kata sandi?
+            </Link>
+          </div>
           <input
             type="password"
             required

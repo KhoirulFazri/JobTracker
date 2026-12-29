@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { eq } from "drizzle-orm";
 import { requireUser } from "@/lib/auth";
 import { getDb } from "@/db";
-import { applications, documents } from "@/db/schema";
+import { account, applications, documents } from "@/db/schema";
 import { isActiveApplicationStatus } from "@/lib/domain";
 import { SettingsClient } from "@/components/settings-client";
 
@@ -31,7 +31,7 @@ async function SettingsLoader() {
   const currentUser = await requireUser();
   const db = getDb();
 
-  const [userApps, userDocs] = await Promise.all([
+  const [userApps, userDocs, userAccounts] = await Promise.all([
     db
       .select({ status: applications.status })
       .from(applications)
@@ -40,20 +40,33 @@ async function SettingsLoader() {
       .select({ id: documents.id })
       .from(documents)
       .where(eq(documents.userId, currentUser.id)),
+    db
+      .select({ providerId: account.providerId })
+      .from(account)
+      .where(eq(account.userId, currentUser.id)),
   ]);
 
   const activeApplications = userApps.filter((a) =>
     isActiveApplicationStatus(a.status)
   ).length;
+  const hasCredentialAccount = userAccounts.some(
+    (a) => a.providerId === "credential"
+  );
+  const hasGoogleAccount = userAccounts.some((a) => a.providerId === "google");
 
   return (
     <SettingsClient
       userProfile={{
         name: currentUser.name,
         email: currentUser.email,
+        emailVerified: currentUser.emailVerified,
         emailRemindersEnabled: currentUser.emailRemindersEnabled,
         reminderHoursBefore: currentUser.reminderHoursBefore,
         ghostedThresholdDays: currentUser.ghostedThresholdDays,
+      }}
+      security={{
+        hasCredentialAccount,
+        hasGoogleAccount,
       }}
       usage={{
         activeApplications,

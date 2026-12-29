@@ -59,15 +59,16 @@ export default function PrivacyPage() {
             </h2>
             <p>
               Data tersimpan di database Neon Postgres dan file dokumen CV di
-              Vercel Blob. Kamu dapat menghapus lamaran, jadwal, atau dokumen
-              kapan saja langsung dari aplikasi, atau menghubungi{" "}
+              Vercel Blob. Kamu dapat menghapus lamaran, jadwal, dokumen, atau
+              seluruh akun beserta datanya secara permanen kapan saja melalui
+              menu <strong>Pengaturan</strong> di aplikasi, atau menghubungi{" "}
               <a
                 href="mailto:khoirulfazri16@gmail.com"
                 className="font-medium underline text-black dark:text-white"
               >
                 khoirulfazri16@gmail.com
-              </a>{" "}
-              untuk penghapusan akun penuh.
+              </a>
+              .
             </p>
           </section>
         </article>
