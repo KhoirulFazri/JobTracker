@@ -17,13 +17,15 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#FFFFFF",
+          background:
+            "linear-gradient(145deg, #222228 0%, #101014 55%, #070709 100%)",
           borderRadius: 40,
+          border: "2px solid rgba(255, 255, 255, 0.18)",
         }}
       >
         <svg
-          width="180"
-          height="180"
+          width="172"
+          height="172"
           viewBox="0 0 32 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -31,28 +33,35 @@ export default function AppleIcon() {
           <circle
             cx="14"
             cy="14"
-            r="8.3"
-            stroke="#102A56"
-            strokeWidth="3.5"
+            r="8.1"
+            fill="#FFFFFF"
+            fillOpacity="0.08"
+          />
+          <circle
+            cx="14"
+            cy="14"
+            r="8.2"
+            stroke="#FAFAFA"
+            strokeWidth="3.2"
           />
           <path
-            d="M12.15 12.2V10.7C12.15 10.12 12.62 9.65 13.2 9.65H14.8C15.38 9.65 15.85 10.12 15.85 10.7V12.2"
-            stroke="#102A56"
-            strokeWidth="1.4"
+            d="M12.2 12.3V10.85C12.2 10.27 12.67 9.8 13.25 9.8H14.75C15.33 9.8 15.8 10.27 15.8 10.85V12.3"
+            stroke="#FAFAFA"
+            strokeWidth="1.35"
             strokeLinecap="round"
           />
           <rect
-            x="9.6"
-            y="12"
-            width="8.8"
-            height="6.2"
+            x="9.7"
+            y="12.1"
+            width="8.6"
+            height="6"
             rx="1.4"
-            fill="#102A56"
+            fill="#FAFAFA"
           />
           <path
-            d="M19.6 19.6L26.2 26.2"
-            stroke="#0FA97A"
-            strokeWidth="3.8"
+            d="M19.8 19.8L26.1 26.1"
+            stroke="#A1A1AA"
+            strokeWidth="3.7"
             strokeLinecap="round"
           />
         </svg>
