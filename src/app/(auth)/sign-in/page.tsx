@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, ArrowLeft } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { BrandLogo } from "@/components/brand-logo";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function SignInPage() {
@@ -91,7 +92,22 @@ function SignInForm() {
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <div className="mt-6">
+        <GoogleSignInButton
+          callbackURL={nextUrl}
+          onError={(msg) => setError(msg)}
+        />
+      </div>
+
+      <div className="relative my-5 flex items-center">
+        <div className="flex-1 border-t border-black/10 dark:border-white/10" />
+        <span className="px-3 text-[11px] uppercase tracking-wider text-neutral-400">
+          atau
+        </span>
+        <div className="flex-1 border-t border-black/10 dark:border-white/10" />
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
             Alamat Email

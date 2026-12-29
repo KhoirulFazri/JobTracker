@@ -118,12 +118,20 @@ export default function LandingPage() {
           <span className="font-medium text-black dark:text-white">
             JobTracker
           </span>
-          <Link
-            href="/setup"
-            className="hover:text-black dark:hover:text-white transition"
-          >
-            Status Sistem
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/privacy"
+              className="hover:text-black dark:hover:text-white transition"
+            >
+              Privasi
+            </Link>
+            <Link
+              href="/setup"
+              className="hover:text-black dark:hover:text-white transition"
+            >
+              Status Sistem
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
