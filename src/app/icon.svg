@@ -1,22 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <defs>
-    <linearGradient id="j-prog" x1="7" y1="24" x2="24" y2="13" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6EE7B7" />
-      <stop offset="65%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#3F3F46" />
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="#111114" />
-  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="rgba(255,255,255,0.18)" />
-  <!-- Briefcase handle -->
-  <path d="M12.5 9V7.5C12.5 6.4 13.4 5.5 14.5 5.5H17.5C18.6 5.5 19.5 6.4 19.5 7.5V9" stroke="#52525B" stroke-width="2.1" stroke-linecap="round" />
-  <!-- Interlocking T (top-left lid + center stem) -->
-  <path d="M7.5 11.2H18.5M13 11.2V19.2" stroke="#52525B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M7.8 9.8H18.2" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linecap="round" />
-  <!-- Interlocking J (right wall + glowing emerald bottom + left hook) -->
-  <path d="M23.5 11.2V20.2C23.5 23.4 21.1 25.5 17.8 25.5H12.8C9.5 25.5 7.5 23.4 7.5 20.4V17.2" stroke="#27272A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M23.5 15.5V20.2C23.5 23.4 21.1 25.5 17.8 25.5H12.8C9.5 25.5 7.5 23.4 7.5 20.4V18.2" stroke="url(#j-prog)" stroke-width="3.4" stroke-linecap="round" />
-  <!-- Top-right checkmark badge -->
-  <circle cx="24.6" cy="9.4" r="4.8" fill="#10B981" stroke="#111114" stroke-width="1.2" />
-  <path d="M22.6 9.5L24 10.9L26.7 8.1" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <style>
+    .bg { fill: #09090b; }
+    .fg { stroke: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #ffffff; }
+      .fg { stroke: #09090b; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="8" />
+  <g transform="translate(6 6) scale(0.8333)">
+    <path class="fg" d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect class="fg" width="20" height="14" x="2" y="6" rx="2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
 </svg>

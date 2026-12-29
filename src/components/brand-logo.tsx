@@ -1,3 +1,5 @@
+import { Briefcase } from "lucide-react";
+
 export function BrandMark({
   size = "md",
   className = "",
@@ -5,20 +7,15 @@ export function BrandMark({
   size?: "sm" | "md";
   className?: string;
 }) {
-  const boxClass =
-    size === "sm" ? "h-7 w-7 rounded-lg" : "h-8 w-8 rounded-[10px]";
+  const boxClass = size === "sm" ? "h-7 w-7" : "h-8 w-8";
+  const iconClass = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden bg-[#141417] border border-black/15 dark:border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_8px_-2px_rgba(0,0,0,0.35)] ${boxClass} ${className}`}
+      className={`rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0 ${boxClass} ${className}`}
       aria-hidden="true"
     >
-      <img
-        src="/logo-3d.jpg"
-        alt=""
-        className="h-full w-full object-cover scale-[1.22]"
-      />
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/15" />
+      <Briefcase className={iconClass} />
     </div>
   );
 }

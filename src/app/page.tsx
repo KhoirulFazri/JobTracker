@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandLogo, BrandMark } from "@/components/brand-logo";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
   Briefcase,
@@ -115,8 +115,7 @@ export default function LandingPage() {
 
       <footer className="border-t border-black/10 dark:border-white/10 py-6">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500">
-          <span className="inline-flex items-center gap-2 font-medium text-black dark:text-white">
-            <BrandMark size="sm" className="h-5 w-5 rounded-md" />
+          <span className="font-medium text-black dark:text-white">
             JobTracker
           </span>
           <Link
