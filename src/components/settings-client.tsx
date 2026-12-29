@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { BellRing, Send, Loader2, Ghost } from "lucide-react";
+import { BellRing, Send, Loader2, Ghost, Link2 } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 import {
   updatePreferencesAction,
   sendTestEmailAction,
@@ -302,6 +303,22 @@ export function SettingsClient({
           Lamaran aktif menghitung semua status selain <strong>Wishlist</strong>
           , <strong>Rejected</strong>, dan <strong>Ghosted</strong>.
         </p>
+
+        <button
+          type="button"
+          disabled={isPending}
+          onClick={() => {
+            setFeedback(null);
+            authClient.linkSocial({
+              provider: "google",
+              callbackURL: "/settings",
+            });
+          }}
+          className="w-full inline-flex items-center justify-center gap-2 h-9 rounded-xl glass-subtle hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-medium transition cursor-pointer"
+        >
+          <Link2 className="h-3.5 w-3.5" />
+          Hubungkan Akun Google
+        </button>
       </div>
     </div>
   );

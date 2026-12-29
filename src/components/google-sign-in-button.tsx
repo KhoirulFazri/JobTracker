@@ -19,6 +19,7 @@ export function GoogleSignInButton({
       const res = await authClient.signIn.social({
         provider: "google",
         callbackURL,
+        errorCallbackURL: "/sign-in",
       });
       if (res?.error) {
         onError?.(

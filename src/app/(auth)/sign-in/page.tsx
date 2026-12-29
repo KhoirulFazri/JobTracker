@@ -36,15 +36,25 @@ export default function SignInPage() {
   );
 }
 
+function mapOAuthError(code: string | null): string | null {
+  if (!code) return null;
+  if (code === "account_not_linked") {
+    return "Email ini sudah terdaftar menggunakan kata sandi. Masuk dulu pakai kata sandi, lalu klik Hubungkan Google di menu Pengaturan.";
+  }
+  return `Login Google gagal (${code}). Silakan coba lagi.`;
+}
+
 function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get("next") || "/dashboard";
+  const oauthError = mapOAuthError(searchParams.get("error"));
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const displayError = error || oauthError;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -78,10 +88,11 @@ function SignInForm() {
         Masuk pakai email dan kata sandi akun kamu.
       </p>
 
-      {error ? (
+      {displayError ? (
         <div className="mt-4 p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs space-y-1.5">
-          <p className="font-medium">{error}</p>
-          {error.includes(".env.local") || error.includes("db:push") ? (
+          <p className="font-medium">{displayError}</p>
+          {displayError.includes(".env.local") ||
+          displayError.includes("db:push") ? (
             <Link
               href="/setup"
               className="inline-block font-semibold underline"

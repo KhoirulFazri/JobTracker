@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
@@ -37,10 +38,19 @@ function createAuth() {
       },
     }),
     trustedOrigins: ["https://*.vercel.app", "http://localhost:3000"],
+    onAPIError: {
+      errorURL: "/sign-in",
+    },
     emailAndPassword: {
       enabled: true,
     },
     socialProviders,
+    account: {
+      accountLinking: {
+        enabled: true,
+        trustedProviders: ["google", "github"],
+      },
+    },
     user: {
       additionalFields: {
         plan: {
@@ -88,18 +98,22 @@ export function getAuth() {
   return _auth;
 }
 
-export async function getSessionOrNull() {
+export const getSessionOrNull = cache(async () => {
   if (!isDatabaseConfigured()) return null;
   try {
+    const reqHeaders = await headers();
+    if (!reqHeaders.get("cookie")?.includes("better-auth")) {
+      return null;
+    }
     return await getAuth().api.getSession({
-      headers: await headers(),
+      headers: reqHeaders,
     });
   } catch {
     return null;
   }
-}
+});
 
-export async function requireUser() {
+export const requireUser = cache(async () => {
   if (!isDatabaseConfigured()) {
     redirect("/setup");
   }
@@ -118,4 +132,4 @@ export async function requireUser() {
   }
 
   return dbUser;
-}
+});
