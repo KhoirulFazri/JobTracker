@@ -25,6 +25,7 @@ import {
   WORK_MODES,
   WORK_MODE_LABELS,
   isActiveApplicationStatus,
+  isSafeHttpUrl,
   type ApplicationStatus,
   type WorkMode,
 } from "@/lib/domain";
@@ -353,9 +354,9 @@ export function PipelineBoard({
                           >
                             {item.position}
                           </Link>
-                          {item.jobUrl ? (
+                          {isSafeHttpUrl(item.jobUrl) ? (
                             <a
-                              href={item.jobUrl}
+                              href={item.jobUrl!}
                               target="_blank"
                               rel="noreferrer"
                               className="text-neutral-400 hover:text-black dark:hover:text-white shrink-0 transition"

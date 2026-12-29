@@ -69,8 +69,11 @@ export async function runReminderCheckNowAction(): Promise<{
   sent: number;
   error?: string;
 }> {
-  await requireUser();
-  const res = await dispatchUpcomingScheduleReminders("manual-trigger");
+  const currentUser = await requireUser();
+  const res = await dispatchUpcomingScheduleReminders(
+    "manual-trigger",
+    currentUser.id
+  );
   if (res.skippedReason === "resend_not_configured") {
     return {
       ok: false,

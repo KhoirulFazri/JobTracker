@@ -16,6 +16,7 @@ import {
   STATUS_BADGE_CLASSES,
   STATUS_DOT_CLASSES,
   STATUS_LABELS,
+  isSafeHttpUrl,
 } from "@/lib/domain";
 import { ApplicationDetailClient } from "@/components/application-detail-client";
 
@@ -101,9 +102,9 @@ async function ApplicationDetailLoader({
           </p>
         </div>
         <div className="flex items-center gap-2">
-          {app.jobUrl ? (
+          {isSafeHttpUrl(app.jobUrl) ? (
             <a
-              href={app.jobUrl}
+              href={app.jobUrl!}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full glass-subtle text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition"

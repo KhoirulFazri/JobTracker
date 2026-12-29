@@ -93,6 +93,105 @@ export const DOCUMENT_CATEGORY_LABELS: Record<DocumentCategory, string> = {
 
 export type PlanTier = "free" | "pro";
 
+const ALLOWED_DOC_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]);
+
+const ALLOWED_DOC_EXTENSIONS = [".pdf", ".doc", ".docx"];
+
+/**
+ * Hanya mengizinkan URL eksternal dengan skema http:// atau https://
+ * untuk mencegah Stored XSS melalui skema javascript: atau data:.
+ */
+export function sanitizeHttpUrl(raw: unknown): string | null {
+  const str = String(raw ?? "").trim();
+  if (!str) return null;
+  try {
+    const parsed = new URL(str);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function isSafeHttpUrl(raw: string | null | undefined): boolean {
+  return Boolean(raw && sanitizeHttpUrl(raw));
+}
+
+/**
+ * Memastikan target redirect pasca-login hanya menuju path internal aplikasi
+ * untuk mencegah Open Redirect (misalnya //evil.com atau https://evil.com).
+ */
+export function sanitizeInternalNextPath(
+  raw: string | null | undefined,
+  fallback = "/dashboard"
+): string {
+  if (!raw) return fallback;
+  const trimmed = raw.trim();
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\") ||
+    /[\r\n\t]/.test(trimmed)
+  ) {
+    return fallback;
+  }
+  return trimmed;
+}
+
+/**
+ * Memvalidasi ekstensi, MIME type, dan magic bytes header file dokumen CV.
+ */
+export function isAllowedDocumentUpload(
+  fileName: string,
+  mimeType: string,
+  headerBytes?: Uint8Array
+): boolean {
+  const lowerName = fileName.trim().toLowerCase();
+  const extMatch = ALLOWED_DOC_EXTENSIONS.find((ext) =>
+    lowerName.endsWith(ext)
+  );
+  if (!extMatch) return false;
+  if (!mimeType || !ALLOWED_DOC_MIME_TYPES.has(mimeType)) return false;
+
+  if (headerBytes && headerBytes.length >= 4) {
+    if (extMatch === ".pdf") {
+      // %PDF
+      return (
+        headerBytes[0] === 0x25 &&
+        headerBytes[1] === 0x50 &&
+        headerBytes[2] === 0x44 &&
+        headerBytes[3] === 0x46
+      );
+    }
+    if (extMatch === ".docx") {
+      // ZIP PK\x03\x04
+      return (
+        headerBytes[0] === 0x50 &&
+        headerBytes[1] === 0x4b &&
+        headerBytes[2] === 0x03 &&
+        headerBytes[3] === 0x04
+      );
+    }
+    if (extMatch === ".doc") {
+      // OLE2 Compound Document D0 CF 11 E0
+      return (
+        headerBytes[0] === 0xd0 &&
+        headerBytes[1] === 0xcf &&
+        headerBytes[2] === 0x11 &&
+        headerBytes[3] === 0xe0
+      );
+    }
+  }
+
+  return true;
+}
+
 /**
  * Definisi "lamaran aktif": semua status selain Wishlist, Rejected, dan Ghosted.
  */

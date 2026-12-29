@@ -9,16 +9,12 @@ import { documents } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import {
   DOCUMENT_CATEGORIES,
+  isAllowedDocumentUpload,
   type DocumentCategory,
 } from "@/lib/domain";
 
 // shortcut: upload via Server Action dibatasi 4 MB sesuai batas body Vercel Function (4.5 MB), upgrade ke @vercel/blob/client upload jika butuh file > 4 MB
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-]);
 
 function parseCategory(val: unknown): DocumentCategory {
   const str = String(val ?? "cv") as DocumentCategory;
@@ -52,10 +48,11 @@ export async function uploadDocumentAction(
   if (file.size > MAX_UPLOAD_BYTES) {
     return { ok: false, error: "Ukuran file maksimal 4 MB." };
   }
-  if (file.type && !ALLOWED_MIME_TYPES.has(file.type)) {
+  const headerBytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  if (!isAllowedDocumentUpload(file.name, file.type, headerBytes)) {
     return {
       ok: false,
-      error: "Format file harus PDF atau Word (.doc / .docx).",
+      error: "File harus berupa dokumen PDF, DOC, atau DOCX yang valid.",
     };
   }
 

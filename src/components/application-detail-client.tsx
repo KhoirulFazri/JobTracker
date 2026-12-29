@@ -22,6 +22,7 @@ import {
   STATUS_LABELS,
   WORK_MODES,
   WORK_MODE_LABELS,
+  isSafeHttpUrl,
   type ApplicationStatus,
   type ScheduleStage,
   type WorkMode,
@@ -680,9 +681,9 @@ export function ApplicationDetailClient({
                         {c.email}
                       </p>
                     ) : null}
-                    {c.linkedinUrl ? (
+                    {isSafeHttpUrl(c.linkedinUrl) ? (
                       <a
-                        href={c.linkedinUrl}
+                        href={c.linkedinUrl!}
                         target="_blank"
                         rel="noreferrer"
                         className="font-medium text-black dark:text-white hover:underline inline-block mt-0.5"

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, ArrowLeft } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { sanitizeInternalNextPath } from "@/lib/domain";
 import { BrandLogo } from "@/components/brand-logo";
 import { GoogleSignInButton } from "@/components/google-sign-in-button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -47,7 +48,7 @@ function mapOAuthError(code: string | null): string | null {
 function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextUrl = searchParams.get("next") || "/dashboard";
+  const nextUrl = sanitizeInternalNextPath(searchParams.get("next"));
   const oauthError = mapOAuthError(searchParams.get("error"));
 
   const [email, setEmail] = useState("");

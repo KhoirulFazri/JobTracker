@@ -8,11 +8,13 @@ import {
   applications,
   applicationStatusHistory,
   applicationContacts,
+  documents,
 } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import {
   APPLICATION_STATUSES,
   WORK_MODES,
+  sanitizeHttpUrl,
   type ApplicationStatus,
   type WorkMode,
 } from "@/lib/domain";
@@ -62,6 +64,29 @@ export async function createApplicationAction(
   const now = new Date();
   const id = crypto.randomUUID();
   const documentIdRaw = String(formData.get("documentId") ?? "").trim();
+  const jobUrlRaw = String(formData.get("jobUrl") ?? "").trim();
+  const jobUrl = sanitizeHttpUrl(jobUrlRaw);
+  if (jobUrlRaw && !jobUrl) {
+    return {
+      ok: false,
+      error: "URL lowongan harus diawali http:// atau https://.",
+    };
+  }
+
+  let verifiedDocumentId: string | null = null;
+  if (documentIdRaw) {
+    const ownedDoc = await db.query.documents.findFirst({
+      where: and(
+        eq(documents.id, documentIdRaw),
+        eq(documents.userId, currentUser.id)
+      ),
+      columns: { id: true },
+    });
+    if (!ownedDoc) {
+      return { ok: false, error: "Dokumen CV tidak ditemukan." };
+    }
+    verifiedDocumentId = ownedDoc.id;
+  }
 
   await db.insert(applications).values({
     id,
@@ -71,13 +96,13 @@ export async function createApplicationAction(
     status,
     workMode,
     location: String(formData.get("location") ?? "").trim() || null,
-    jobUrl: String(formData.get("jobUrl") ?? "").trim() || null,
+    jobUrl,
     source: String(formData.get("source") ?? "").trim() || null,
     salaryMin: parseOptionalInt(formData.get("salaryMin")),
     salaryMax: parseOptionalInt(formData.get("salaryMax")),
     currency: String(formData.get("currency") ?? "IDR").trim() || "IDR",
     notes: String(formData.get("notes") ?? "").trim() || null,
-    documentId: documentIdRaw || null,
+    documentId: verifiedDocumentId,
     appliedAt: status === "wishlist" ? null : now,
     lastActivityAt: now,
     createdAt: now,
@@ -195,6 +220,29 @@ export async function updateApplicationDetailsAction(
 
   const now = new Date();
   const documentIdRaw = String(formData.get("documentId") ?? "").trim();
+  const jobUrlRaw = String(formData.get("jobUrl") ?? "").trim();
+  const jobUrl = sanitizeHttpUrl(jobUrlRaw);
+  if (jobUrlRaw && !jobUrl) {
+    return {
+      ok: false,
+      error: "URL lowongan harus diawali http:// atau https://.",
+    };
+  }
+
+  let verifiedDocumentId: string | null = null;
+  if (documentIdRaw) {
+    const ownedDoc = await db.query.documents.findFirst({
+      where: and(
+        eq(documents.id, documentIdRaw),
+        eq(documents.userId, currentUser.id)
+      ),
+      columns: { id: true },
+    });
+    if (!ownedDoc) {
+      return { ok: false, error: "Dokumen CV tidak ditemukan." };
+    }
+    verifiedDocumentId = ownedDoc.id;
+  }
 
   await db
     .update(applications)
@@ -204,13 +252,13 @@ export async function updateApplicationDetailsAction(
       status: toStatus,
       workMode: parseWorkMode(formData.get("workMode")),
       location: String(formData.get("location") ?? "").trim() || null,
-      jobUrl: String(formData.get("jobUrl") ?? "").trim() || null,
+      jobUrl,
       source: String(formData.get("source") ?? "").trim() || null,
       salaryMin: parseOptionalInt(formData.get("salaryMin")),
       salaryMax: parseOptionalInt(formData.get("salaryMax")),
       currency: String(formData.get("currency") ?? "IDR").trim() || "IDR",
       notes: String(formData.get("notes") ?? "").trim() || null,
-      documentId: documentIdRaw || null,
+      documentId: verifiedDocumentId,
       appliedAt:
         existing.appliedAt ?? (toStatus !== "wishlist" ? now : null),
       lastActivityAt: now,
@@ -306,6 +354,15 @@ export async function addContactAction(
     return { ok: false, error: "Lamaran tidak ditemukan." };
   }
 
+  const linkedinUrlRaw = String(formData.get("linkedinUrl") ?? "").trim();
+  const linkedinUrl = sanitizeHttpUrl(linkedinUrlRaw);
+  if (linkedinUrlRaw && !linkedinUrl) {
+    return {
+      ok: false,
+      error: "URL LinkedIn harus diawali http:// atau https://.",
+    };
+  }
+
   await db.insert(applicationContacts).values({
     id: crypto.randomUUID(),
     applicationId,
@@ -314,7 +371,7 @@ export async function addContactAction(
     role: String(formData.get("role") ?? "").trim() || null,
     email: String(formData.get("email") ?? "").trim() || null,
     phone: String(formData.get("phone") ?? "").trim() || null,
-    linkedinUrl: String(formData.get("linkedinUrl") ?? "").trim() || null,
+    linkedinUrl,
   });
 
   revalidateAppPaths(applicationId);

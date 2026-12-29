@@ -4,6 +4,9 @@ import {
   isActiveApplicationStatus,
   computePipelineAnalytics,
   findGhostedSuggestions,
+  sanitizeHttpUrl,
+  sanitizeInternalNextPath,
+  isAllowedDocumentUpload,
   type AnalyticsApplicationInput,
   type StatusHistoryEntryInput,
   type ScheduleSummaryInput,
@@ -120,4 +123,55 @@ test("Saran Ghosted muncul setelah >= 30 hari tanpa kabar dan tanpa jadwal menda
   assert.equal(suggestions.length, 1);
   assert.equal(suggestions[0].applicationId, "stale-app");
   assert.equal(suggestions[0].daysWithoutUpdate, 35);
+});
+
+test("sanitizeHttpUrl hanya mengizinkan protokol http dan https", () => {
+  assert.equal(
+    sanitizeHttpUrl("https://linkedin.com/jobs/view/123"),
+    "https://linkedin.com/jobs/view/123"
+  );
+  assert.equal(
+    sanitizeHttpUrl("http://perusahaanjiniso.id"),
+    "http://perusahaanjiniso.id/"
+  );
+  assert.equal(sanitizeHttpUrl(""), null);
+  assert.equal(sanitizeHttpUrl("javascript:alert(1)"), null);
+  assert.equal(sanitizeHttpUrl("data:text/html,hello"), null);
+  assert.equal(sanitizeHttpUrl("not-a-url"), null);
+});
+
+test("sanitizeInternalNextPath menolak open redirect eksternal", () => {
+  assert.equal(sanitizeInternalNextPath("/applications"), "/applications");
+  assert.equal(sanitizeInternalNextPath(null), "/dashboard");
+  assert.equal(sanitizeInternalNextPath("https://evil.example"), "/dashboard");
+  assert.equal(sanitizeInternalNextPath("//evil.example"), "/dashboard");
+  assert.equal(sanitizeInternalNextPath("/\\evil.example"), "/dashboard");
+});
+
+test("isAllowedDocumentUpload memvalidasi ekstensi, MIME, dan magic bytes", () => {
+  const pdfMagic = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d]); // %PDF-
+  const htmlBytes = new Uint8Array([0x3c, 0x68, 0x74, 0x6d, 0x6c]); // <html
+  const docxMagic = new Uint8Array([0x50, 0x4b, 0x03, 0x04]);
+
+  assert.equal(
+    isAllowedDocumentUpload("cv.pdf", "application/pdf", pdfMagic),
+    true
+  );
+  assert.equal(
+    isAllowedDocumentUpload(
+      "resume.docx",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      docxMagic
+    ),
+    true
+  );
+  assert.equal(isAllowedDocumentUpload("cv.pdf", "", pdfMagic), false);
+  assert.equal(
+    isAllowedDocumentUpload("cv.pdf", "application/pdf", htmlBytes),
+    false
+  );
+  assert.equal(
+    isAllowedDocumentUpload("payload.html", "application/pdf", pdfMagic),
+    false
+  );
 });

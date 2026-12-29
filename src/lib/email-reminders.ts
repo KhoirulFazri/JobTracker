@@ -24,7 +24,8 @@ function getAppBaseUrl() {
 }
 
 export async function dispatchUpcomingScheduleReminders(
-  executionId?: string
+  executionId?: string,
+  onlyUserId?: string
 ): Promise<{ checked: number; sent: number; skippedReason?: string }> {
   const startedAt = performance.now();
 
@@ -59,7 +60,8 @@ export async function dispatchUpcomingScheduleReminders(
         isNull(applicationSchedules.reminderSentAt),
         eq(user.emailRemindersEnabled, true),
         gt(applicationSchedules.scheduledAt, now),
-        lte(applicationSchedules.scheduledAt, maxLookahead)
+        lte(applicationSchedules.scheduledAt, maxLookahead),
+        onlyUserId ? eq(applicationSchedules.userId, onlyUserId) : undefined
       )
     );
 
